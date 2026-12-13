@@ -2,9 +2,7 @@ Package: bareun
 Title: R Interface for Bareun Korean NLP
 Version: 1.4.0
 Authors@R: c(
-    person("Gihyun", "Yun", , "gih2yun@baikal.ai", role = c("aut", "cre")),
-    person("hunbL", , , "hunbl@baikal.ai", role = "aut",
-           comment = c(ORCID = "0000-0003-0951-2785")))
+    person("Gihyun", "Yun", , "gih2yun@baikal.ai", role = c("aut", "cre")))
 Description: Client for the Bareun Korean natural language processing
     server <https://bareun.ai>. Provides part-of-speech tagging, spelling
     and spacing correction, homonym sense disambiguation, and phoneme-level
