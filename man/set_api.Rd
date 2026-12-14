@@ -15,6 +15,14 @@ set_api(apikey, server = "localhost", port = 5656, api = "rest")
 
 \item{api}{string - api type (rest or grpc)}
 }
+\value{
+Called for its side effect of storing the API key and server
+settings (see set_key() and set_server()). Invisibly returns \code{api}.
+}
 \description{
 save api config
+}
+\examples{
+set_api("koba-YOUR-KEY", "localhost", 5656)
+get_server()
 }

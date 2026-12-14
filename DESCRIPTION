@@ -1,15 +1,21 @@
 Package: bareun
-Title: R Interface for 'Bareun' Korean NLP
+Title: Korean Language Analysis and Correction with 'Bareun'
 Version: 1.4.1
 Authors@R: c(
-    person("Gihyun", "Yun", , "gih2yun@baikal.ai", role = c("aut", "cre")))
-Description: Client for the 'Bareun' Korean natural language processing
-    server <https://bareun.ai>. Provides part-of-speech tagging, spelling
-    and spacing correction, homonym sense disambiguation, and phoneme-level
-    search of the 'Urimalsaem' Korean dictionary. Requires a running 'Bareun'
-    server and an API key.
+    person("Gihyun", "Yun", , "gih2yun@baikal.ai", role = c("aut", "cre")),
+    person("BAIKAL AI Inc.", role = "cph"),
+    person("Korea Press Foundation", role = "cph"))
+Description: Sends Korean text to a 'Bareun' natural language processing
+    server <https://bareun.ai> and returns the results as lists and data
+    frames. Provides part-of-speech tagging, spelling and spacing correction
+    (including correction sessions for long texts), homonym sense
+    disambiguation, custom dictionaries, and phoneme-level search of the
+    'Urimalsaem' Korean dictionary. Requires a running 'Bareun' server and an
+    application programming interface (API) key.
 License: BSD_3_clause + file LICENSE
 Encoding: UTF-8
+URL: https://github.com/bareun-nlp/RBareun, https://bareun.ai
+BugReports: https://github.com/bareun-nlp/RBareun/issues
 Roxygen: list(markdown = TRUE)
 Imports:
     curl,

@@ -9,13 +9,22 @@ get_set(tagged, set_name)
 \arguments{
 \item{tagged}{Bareun tagger result}
 
-\item{set_name}{name of set (np, cp, caret)}
+\item{set_name}{name of set (np, cp, caret, vv, va)}
 }
 \value{
-returns list of words
+a character vector of the words in the set, or NULL if the set is
+empty or unknown
 }
 \description{
 \itemize{
 \item Returns the contents of one set of the custom dictionary
+}
+}
+\examples{
+\dontrun{
+set_api("koba-YOUR-KEY", "localhost", 5656)
+tagged <- tagger()
+get_dict(tagged, "my-dict")
+get_set(tagged, "np")
 }
 }

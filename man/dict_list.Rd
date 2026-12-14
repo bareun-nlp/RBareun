@@ -10,10 +10,18 @@ dict_list(tagged)
 \item{tagged}{Bareun tagger result}
 }
 \value{
-returns dict
+a character vector of the custom dictionary (domain) names, or
+NULL if there are none
 }
 \description{
 \itemize{
 \item Returns the list of custom dictionaries
+}
+}
+\examples{
+\dontrun{
+set_api("koba-YOUR-KEY", "localhost", 5656)
+tagged <- tagger()
+dict_list(tagged)
 }
 }

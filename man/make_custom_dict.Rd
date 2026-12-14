@@ -22,10 +22,21 @@ make_custom_dict(tagged, domain, nps, cps, carets, vvs, vas)
 \item{vas}{set of va-set dictinary}
 }
 \value{
-print result
+Called for its side effect of uploading the dictionary. Prints a
+success message (or the error response) and invisibly returns what was
+printed; NULL if the server reported a different domain.
 }
 \description{
 \itemize{
 \item Builds a custom dictionary and uploads (saves) it
+}
+}
+\examples{
+\dontrun{
+set_api("koba-YOUR-KEY", "localhost", 5656)
+tagged <- tagger()
+make_custom_dict(tagged, "my-dict",
+  nps = c("\ubc14\ub978"), cps = character(0), carets = character(0),
+  vvs = character(0), vas = character(0))
 }
 }

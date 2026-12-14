@@ -10,10 +10,20 @@ print_dict_all(tagged)
 \item{tagged}{Bareun tagger result}
 }
 \value{
-prints all contents of all sets
+Called for its side effect of printing every set (np, cp, caret,
+vv, va) of the dictionary loaded by get_dict(). Invisibly returns the
+words of the last set (va).
 }
 \description{
 \itemize{
 \item Prints all contents of the custom dictionary
+}
+}
+\examples{
+\dontrun{
+set_api("koba-YOUR-KEY", "localhost", 5656)
+tagged <- tagger()
+get_dict(tagged, "my-dict")
+print_dict_all(tagged)
 }
 }

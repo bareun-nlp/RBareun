@@ -7,8 +7,12 @@
 get_server()
 }
 \value{
-list of server config
+a list with elements \code{host} ("address:port") and \code{api}. Defaults
+("localhost:5656" and "rest") are filled in for values never set.
 }
 \description{
 print server config
+}
+\examples{
+get_server()
 }

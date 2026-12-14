@@ -9,6 +9,14 @@ set_key(apikey)
 \arguments{
 \item{apikey}{string - bareun user's api key}
 }
+\value{
+Called for its side effect of storing the key in the package
+environment. Invisibly returns \code{apikey}.
+}
 \description{
 save api key
+}
+\examples{
+set_key("koba-YOUR-KEY")
+get_key()
 }

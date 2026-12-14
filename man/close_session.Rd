@@ -23,3 +23,10 @@ Even without this call the server closes a session after 10 minutes of
 inactivity or 1 hour at most, but closing it frees the concurrent-session
 slot immediately.
 }
+\examples{
+\dontrun{
+set_api("koba-YOUR-KEY", "localhost", 5656)
+s <- open_session()
+close_session(s)
+}
+}

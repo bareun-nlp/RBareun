@@ -1,6 +1,6 @@
 BSD 3-Clause License
 
-Copyright (c) 2020-2023, BAIKAL AI Inc. and Korea Press Foundation.
+Copyright (c) 2020-2026, BAIKAL AI Inc. and Korea Press Foundation.
 
 Redistribution and use in source and binary forms, with or without
 modification, are permitted provided that the following conditions are met:

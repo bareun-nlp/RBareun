@@ -12,10 +12,20 @@ get_dict(tagged, name)
 \item{name}{name of custom dictionary}
 }
 \value{
-returns dict
+the custom dictionary returned by the server, as a list. As a side
+effect, \code{tagged} in the caller is updated to hold this dictionary and
+to use \code{name} as its domain.
 }
 \description{
 \itemize{
 \item Reads the given custom dictionary
+}
+}
+\examples{
+\dontrun{
+set_api("koba-YOUR-KEY", "localhost", 5656)
+tagged <- tagger()
+d <- get_dict(tagged, "my-dict")
+get_set(tagged, "np")
 }
 }

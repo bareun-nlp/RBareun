@@ -22,3 +22,13 @@ Present only in responses to calls within a session. If this number has
 increased, the session has confirmed a new word; fetch the events with
 session_events().
 }
+\examples{
+\dontrun{
+set_api("koba-YOUR-KEY", "localhost", 5656)
+s <- open_session()
+r <- correct_grammar("\uc544\ubc84\uc9c0\uac00\ubc29\uc5d0\ub4e4\uc5b4\uac00\uc2e0\ub2e4",
+  session = s)
+session_revision(r)
+close_session(s)
+}
+}

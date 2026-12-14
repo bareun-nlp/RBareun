@@ -6,6 +6,14 @@
 \usage{
 get_key()
 }
+\value{
+the API key stored by set_key() or set_api(), or NULL if none has
+been set.
+}
 \description{
 get api key
+}
+\examples{
+set_key("koba-YOUR-KEY")
+get_key()
 }

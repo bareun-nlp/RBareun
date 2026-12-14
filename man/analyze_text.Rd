@@ -12,8 +12,16 @@ analyze_text(tagged, text)
 \item{text}{string - input text}
 }
 \value{
-raw result
+the raw analysis response of the server, as a list parsed from
+JSON. Unlike tagger(), \code{tagged} is not updated.
 }
 \description{
 analyze_text
+}
+\examples{
+\dontrun{
+set_api("koba-YOUR-KEY", "localhost", 5656)
+tagged <- tagger("\uacb0\uacfc\ub97c \ubb38\uc790\uc5f4\ub85c \ubc14\uafbc\ub2e4.")
+res <- analyze_text(tagged, "\ubc14\ub978 \ubb38\uc7a5")
+}
 }

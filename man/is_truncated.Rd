@@ -11,8 +11,14 @@ is_truncated(x)
 response list}
 }
 \value{
-logical
+logical - TRUE if the server processed only the beginning of the
+text
 }
 \description{
 Check whether a response was truncated
+}
+\examples{
+is_truncated(list(result = list()))
+is_truncated(list(truncation = list(originalChars = "6000",
+  processedChars = "5000", droppedChars = "1000")))
 }

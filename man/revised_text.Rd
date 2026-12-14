@@ -10,10 +10,18 @@ revised_text(revised)
 \item{revised}{result of correct_grammar()}
 }
 \value{
-returns corrected text as string
+returns corrected text as string. If the server returned no
+corrected text (nothing to fix), the original text is returned.
 }
 \description{
 \itemize{
 \item Extracts only the corrected text
+}
+}
+\examples{
+\dontrun{
+set_api("koba-YOUR-KEY", "localhost", 5656)
+r <- correct_grammar("\uc544\ubc84\uc9c0\uac00\ubc29\uc5d0\ub4e4\uc5b4\uac00\uc2e0\ub2e4")
+revised_text(r)
 }
 }
