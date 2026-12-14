@@ -25,7 +25,18 @@ previous result is reused
 \dontrun{
 verbs(text = "\uacb0\uacfc\ub97c \ubb38\uc790\uc5f4\ub85c \ubc14\uafbc\ub2e4.")
 }
+}
+\section{Example output}{
+\ifelse{latex}{
+Korean text is shown with \\uXXXX escapes in the PDF manual.
+\preformatted{Input: \\uacb0\\uacfc\\ub97c \\ubb38\\uc790\\uc5f4\\ub85c \\ubc14\\uafbc\\ub2e4.
 
-# Example output: a list with one character vector per sentence holding
-# its single verb stem (tag VV).
+[[1]]
+[1] "\\ubc14\\uafb8"}
+}{
+\preformatted{입력: 결과를 문자열로 바꾼다.
+
+[[1]]
+[1] "바꾸"}
+}
 }

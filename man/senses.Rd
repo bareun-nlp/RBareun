@@ -31,3 +31,11 @@ t <- tagger("\ub098\ub294 \ubc24\uc5d0 \ubc24\uc744 \uba39\uc5c8\ub2e4.", with_s
 senses(t)
 }
 }
+\section{Example input}{
+\ifelse{latex}{
+Korean text is shown with \\uXXXX escapes in the PDF manual.
+\preformatted{Input: \\ub098\\ub294 \\ubc24\\uc5d0 \\ubc24\\uc744 \\uba39\\uc5c8\\ub2e4.}
+}{
+\preformatted{입력: 나는 밤에 밤을 먹었다.}
+}
+}

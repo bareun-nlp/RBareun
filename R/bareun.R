@@ -107,6 +107,14 @@ set_api <- function(apikey, server = "localhost", port = 5656, api = "rest") {
 #'   use. When several are given, earlier ones take precedence. This takes
 #'   precedence over the domain argument.
 #' @return returns tagged object
+#' @rawRd \section{Example input}{
+#' \ifelse{latex}{
+#' Korean text is shown with \\uXXXX escapes in the PDF manual.
+#' \preformatted{Input: \\uacb0\\uacfc\\ub97c \\ubb38\\uc790\\uc5f4\\ub85c \\ubc14\\uafbc\\ub2e4.}
+#' }{
+#' \preformatted{입력: 결과를 문자열로 바꾼다.}
+#' }
+#' }
 #' @examples
 #' \dontrun{
 #' set_api("koba-YOUR-KEY", "localhost", 5656)
@@ -269,14 +277,38 @@ analyze_text <- function(tagged, text) {
 #' @param text input text
 #' @param matrix if TRUE, result output to matrix not list (default = FALSE)
 #' @return returns array of lists for (morpheme, tag)
+#' @rawRd \section{Example output}{
+#' \ifelse{latex}{
+#' Korean text is shown with \\uXXXX escapes in the PDF manual.
+#' \preformatted{Input: \\uacb0\\uacfc\\ub97c \\ubb38\\uc790\\uc5f4\\ub85c \\ubc14\\uafbc\\ub2e4.
+#'
+#' [[1]]
+#'      [,1]     [,2]
+#' [1,] "\\uacb0\\uacfc"   "NNG"
+#' [2,] "\\ub97c"     "JKO"
+#' [3,] "\\ubb38\\uc790\\uc5f4" "NNG"
+#' [4,] "\\ub85c"     "JKB"
+#' [5,] "\\ubc14\\uafb8"   "VV"
+#' [6,] "\\u3134\\ub2e4"   "EF"
+#' [7,] "."      "SF"}
+#' }{
+#' \preformatted{입력: 결과를 문자열로 바꾼다.
+#'
+#' [[1]]
+#'      [,1]     [,2]
+#' [1,] "결과"   "NNG"
+#' [2,] "를"     "JKO"
+#' [3,] "문자열" "NNG"
+#' [4,] "로"     "JKB"
+#' [5,] "바꾸"   "VV"
+#' [6,] "ㄴ다"   "EF"
+#' [7,] "."      "SF"}
+#' }
+#' }
 #' @examples
 #' \dontrun{
 #' postag(text = "\uacb0\uacfc\ub97c \ubb38\uc790\uc5f4\ub85c \ubc14\uafbc\ub2e4.", matrix = TRUE)
 #' }
-#'
-#' # Example output: one 7 x 2 matrix for the sentence, whose first column
-#' # holds the morphemes and whose second column holds the tags
-#' # "NNG" "JKO" "NNG" "JKB" "VV" "EF" "SF".
 #' @export
 postag <- function(tagged = NULL, text = "", matrix = FALSE) {
   dup <- tagged
@@ -317,14 +349,24 @@ postag <- function(tagged = NULL, text = "", matrix = FALSE) {
 #' @param tagged Bareun tagger result
 #' @param text input text
 #' @return returns array of words 'morpheme/tag'
+#' @rawRd \section{Example output}{
+#' \ifelse{latex}{
+#' Korean text is shown with \\uXXXX escapes in the PDF manual.
+#' \preformatted{Input: \\uacb0\\uacfc\\ub97c \\ubb38\\uc790\\uc5f4\\ub85c \\ubc14\\uafbc\\ub2e4.
+#'
+#' [[1]]
+#' [1] "\\uacb0\\uacfc/NNG" "\\ub97c/JKO" "\\ubb38\\uc790\\uc5f4/NNG" "\\ub85c/JKB" "\\ubc14\\uafb8/VV" "\\u3134\\ub2e4/EF" "./SF"}
+#' }{
+#' \preformatted{입력: 결과를 문자열로 바꾼다.
+#'
+#' [[1]]
+#' [1] "결과/NNG" "를/JKO" "문자열/NNG" "로/JKB" "바꾸/VV" "ㄴ다/EF" "./SF"}
+#' }
+#' }
 #' @examples
 #' \dontrun{
 #' pos(text = "\uacb0\uacfc\ub97c \ubb38\uc790\uc5f4\ub85c \ubc14\uafbc\ub2e4.")
 #' }
-#'
-#' # Example output: a list with one character vector per sentence, seven
-#' # strings of the form "morpheme/tag" whose tags are
-#' # NNG, JKO, NNG, JKB, VV, EF, SF.
 #' @export
 pos <- function(tagged = NULL, text = "") {
   l <- postag(tagged, text, FALSE)
@@ -350,13 +392,24 @@ pos <- function(tagged = NULL, text = "") {
 #' @param tagged Bareun tagger result
 #' @param text input text
 #' @return returns array of list for morphemes
+#' @rawRd \section{Example output}{
+#' \ifelse{latex}{
+#' Korean text is shown with \\uXXXX escapes in the PDF manual.
+#' \preformatted{Input: \\uacb0\\uacfc\\ub97c \\ubb38\\uc790\\uc5f4\\ub85c \\ubc14\\uafbc\\ub2e4.
+#'
+#' [[1]]
+#' [1] "\\uacb0\\uacfc" "\\ub97c" "\\ubb38\\uc790\\uc5f4" "\\ub85c" "\\ubc14\\uafb8" "\\u3134\\ub2e4" "."}
+#' }{
+#' \preformatted{입력: 결과를 문자열로 바꾼다.
+#'
+#' [[1]]
+#' [1] "결과" "를" "문자열" "로" "바꾸" "ㄴ다" "."}
+#' }
+#' }
 #' @examples
 #' \dontrun{
 #' morphs(text = "\uacb0\uacfc\ub97c \ubb38\uc790\uc5f4\ub85c \ubc14\uafbc\ub2e4.")
 #' }
-#'
-#' # Example output: a list with one character vector per sentence holding
-#' # the seven morphemes of the sentence, in order.
 #' @export
 morphs <- function(tagged = NULL, text = "") {
   dup <- tagged
@@ -398,13 +451,24 @@ morphs <- function(tagged = NULL, text = "") {
 #' @param tagged Bareun tagger result
 #' @param text input text
 #' @return returns array of list for nouns
+#' @rawRd \section{Example output}{
+#' \ifelse{latex}{
+#' Korean text is shown with \\uXXXX escapes in the PDF manual.
+#' \preformatted{Input: \\uacb0\\uacfc\\ub97c \\ubb38\\uc790\\uc5f4\\ub85c \\ubc14\\uafbc\\ub2e4.
+#'
+#' [[1]]
+#' [1] "\\uacb0\\uacfc" "\\ubb38\\uc790\\uc5f4"}
+#' }{
+#' \preformatted{입력: 결과를 문자열로 바꾼다.
+#'
+#' [[1]]
+#' [1] "결과" "문자열"}
+#' }
+#' }
 #' @examples
 #' \dontrun{
 #' nouns(text = "\uacb0\uacfc\ub97c \ubb38\uc790\uc5f4\ub85c \ubc14\uafbc\ub2e4.")
 #' }
-#'
-#' # Example output: a list with one character vector per sentence holding
-#' # its two nouns (tags NNG).
 #' @export
 nouns <- function(tagged = NULL, text = "") {
   dup <- tagged
@@ -432,13 +496,24 @@ nouns <- function(tagged = NULL, text = "") {
 #' @param tagged Bareun tagger result
 #' @param text input text
 #' @return returns array of list for verbs
+#' @rawRd \section{Example output}{
+#' \ifelse{latex}{
+#' Korean text is shown with \\uXXXX escapes in the PDF manual.
+#' \preformatted{Input: \\uacb0\\uacfc\\ub97c \\ubb38\\uc790\\uc5f4\\ub85c \\ubc14\\uafbc\\ub2e4.
+#'
+#' [[1]]
+#' [1] "\\ubc14\\uafb8"}
+#' }{
+#' \preformatted{입력: 결과를 문자열로 바꾼다.
+#'
+#' [[1]]
+#' [1] "바꾸"}
+#' }
+#' }
 #' @examples
 #' \dontrun{
 #' verbs(text = "\uacb0\uacfc\ub97c \ubb38\uc790\uc5f4\ub85c \ubc14\uafbc\ub2e4.")
 #' }
-#'
-#' # Example output: a list with one character vector per sentence holding
-#' # its single verb stem (tag VV).
 #' @export
 verbs <- function(tagged = NULL, text = "") {
   dup <- tagged

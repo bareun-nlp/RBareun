@@ -67,3 +67,11 @@ r <- correct_grammar("\uc544\ubc84\uc9c0\uac00\ubc29\uc5d0\ub4e4\uc5b4\uac00\uc2
 revised_text(r)
 }
 }
+\section{Example input}{
+\ifelse{latex}{
+Korean text is shown with \\uXXXX escapes in the PDF manual.
+\preformatted{Input: \\uc544\\ubc84\\uc9c0\\uac00\\ubc29\\uc5d0\\ub4e4\\uc5b4\\uac00\\uc2e0\\ub2e4}
+}{
+\preformatted{입력: 아버지가방에들어가신다}
+}
+}

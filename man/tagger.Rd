@@ -64,3 +64,11 @@ set_api("koba-YOUR-KEY", "localhost", 5656)
 tagged <- tagger("\uacb0\uacfc\ub97c \ubb38\uc790\uc5f4\ub85c \ubc14\uafbc\ub2e4.")
 }
 }
+\section{Example input}{
+\ifelse{latex}{
+Korean text is shown with \\uXXXX escapes in the PDF manual.
+\preformatted{Input: \\uacb0\\uacfc\\ub97c \\ubb38\\uc790\\uc5f4\\ub85c \\ubc14\\uafbc\\ub2e4.}
+}{
+\preformatted{입력: 결과를 문자열로 바꾼다.}
+}
+}

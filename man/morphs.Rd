@@ -25,7 +25,18 @@ previous result is reused
 \dontrun{
 morphs(text = "\uacb0\uacfc\ub97c \ubb38\uc790\uc5f4\ub85c \ubc14\uafbc\ub2e4.")
 }
+}
+\section{Example output}{
+\ifelse{latex}{
+Korean text is shown with \\uXXXX escapes in the PDF manual.
+\preformatted{Input: \\uacb0\\uacfc\\ub97c \\ubb38\\uc790\\uc5f4\\ub85c \\ubc14\\uafbc\\ub2e4.
 
-# Example output: a list with one character vector per sentence holding
-# the seven morphemes of the sentence, in order.
+[[1]]
+[1] "\\uacb0\\uacfc" "\\ub97c" "\\ubb38\\uc790\\uc5f4" "\\ub85c" "\\ubc14\\uafb8" "\\u3134\\ub2e4" "."}
+}{
+\preformatted{입력: 결과를 문자열로 바꾼다.
+
+[[1]]
+[1] "결과" "를" "문자열" "로" "바꾸" "ㄴ다" "."}
+}
 }

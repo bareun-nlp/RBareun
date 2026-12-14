@@ -64,3 +64,11 @@ r2 <- correct_grammar("\uc774\uc5b4\uc9c0\ub294 \ubd80\ubd84\uc785\ub2c8\ub2e4."
 close_session(s)
 }
 }
+\section{Example input}{
+\ifelse{latex}{
+Korean text is shown with \\uXXXX escapes in the PDF manual.
+\preformatted{Input: \\uccab \\ubd80\\ubd84\\uc785\\ub2c8\\ub2e4. / \\uc774\\uc5b4\\uc9c0\\ub294 \\ubd80\\ubd84\\uc785\\ub2c8\\ub2e4.}
+}{
+\preformatted{입력: 첫 부분입니다. / 이어지는 부분입니다.}
+}
+}

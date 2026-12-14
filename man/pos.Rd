@@ -25,8 +25,18 @@ previous result is reused
 \dontrun{
 pos(text = "\uacb0\uacfc\ub97c \ubb38\uc790\uc5f4\ub85c \ubc14\uafbc\ub2e4.")
 }
+}
+\section{Example output}{
+\ifelse{latex}{
+Korean text is shown with \\uXXXX escapes in the PDF manual.
+\preformatted{Input: \\uacb0\\uacfc\\ub97c \\ubb38\\uc790\\uc5f4\\ub85c \\ubc14\\uafbc\\ub2e4.
 
-# Example output: a list with one character vector per sentence, seven
-# strings of the form "morpheme/tag" whose tags are
-# NNG, JKO, NNG, JKB, VV, EF, SF.
+[[1]]
+[1] "\\uacb0\\uacfc/NNG" "\\ub97c/JKO" "\\ubb38\\uc790\\uc5f4/NNG" "\\ub85c/JKB" "\\ubc14\\uafb8/VV" "\\u3134\\ub2e4/EF" "./SF"}
+}{
+\preformatted{입력: 결과를 문자열로 바꾼다.
+
+[[1]]
+[1] "결과/NNG" "를/JKO" "문자열/NNG" "로/JKB" "바꾸/VV" "ㄴ다/EF" "./SF"}
+}
 }

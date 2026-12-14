@@ -43,6 +43,14 @@
 #' @param server string - Bareun server address
 #' @param port number - Bareun server port
 #' @return returns list with entries, total_matched, total_senses, regex, elapsed_ms
+#' @rawRd \section{Example input}{
+#' \ifelse{latex}{
+#' Korean text is shown with \\uXXXX escapes in the PDF manual.
+#' \preformatted{Input: "{\\u3145//\\u3134}\\ub2e4", pos = "\\ub3d9\\uc0ac"}
+#' }{
+#' \preformatted{입력: "{ㅅ//ㄴ}다", pos = "동사"}
+#' }
+#' }
 #' @examples
 #' \dontrun{
 #' set_api("koba-YOUR-KEY", "localhost", 5656)

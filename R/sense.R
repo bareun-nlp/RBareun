@@ -14,6 +14,14 @@
 #' @param tagged result of tagger()
 #' @return returns data.frame with columns sentence, morph, tag, sense_no,
 #'   meaning, probability
+#' @rawRd \section{Example input}{
+#' \ifelse{latex}{
+#' Korean text is shown with \\uXXXX escapes in the PDF manual.
+#' \preformatted{Input: \\ub098\\ub294 \\ubc24\\uc5d0 \\ubc24\\uc744 \\uba39\\uc5c8\\ub2e4.}
+#' }{
+#' \preformatted{입력: 나는 밤에 밤을 먹었다.}
+#' }
+#' }
 #' @examples
 #' \dontrun{
 #' set_api("koba-YOUR-KEY", "localhost", 5656)

@@ -81,3 +81,11 @@ r <- search_dict("{\u3145//\u3134}\ub2e4", pos = "\ub3d9\uc0ac")
 dict_words(r)
 }
 }
+\section{Example input}{
+\ifelse{latex}{
+Korean text is shown with \\uXXXX escapes in the PDF manual.
+\preformatted{Input: "{\\u3145//\\u3134}\\ub2e4", pos = "\\ub3d9\\uc0ac"}
+}{
+\preformatted{입력: "{ㅅ//ㄴ}다", pos = "동사"}
+}
+}

@@ -32,6 +32,14 @@
 #'   much time passes after the last call) and `$max_lifetime_seconds` (the
 #'   session is closed when this much time passes after opening). Pass it to
 #'   correct_grammar(session = ).
+#' @rawRd \section{Example input}{
+#' \ifelse{latex}{
+#' Korean text is shown with \\uXXXX escapes in the PDF manual.
+#' \preformatted{Input: \\uccab \\ubd80\\ubd84\\uc785\\ub2c8\\ub2e4. / \\uc774\\uc5b4\\uc9c0\\ub294 \\ubd80\\ubd84\\uc785\\ub2c8\\ub2e4.}
+#' }{
+#' \preformatted{입력: 첫 부분입니다. / 이어지는 부분입니다.}
+#' }
+#' }
 #' @examples
 #' \dontrun{
 #' set_api("koba-YOUR-KEY", "localhost", 5656)
