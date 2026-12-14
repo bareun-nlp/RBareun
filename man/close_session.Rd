@@ -7,17 +7,19 @@
 close_session(session)
 }
 \arguments{
-\item{session}{open_session() 이 돌려준 세션}
+\item{session}{a session returned by open_session()}
 }
 \value{
-닫힌 시점의 세션 개정 번호(보이지 않게 돌려준다)
+the session revision number at the time of closing (returned
+invisibly)
 }
 \description{
 \itemize{
-\item 세션을 닫고 서버가 물고 있는 상태를 정리한다
+\item Closes the session and releases the state the server holds for it
 }
 }
 \details{
-호출하지 않아도 서버가 유휴 10분, 최대 1시간 뒤에 닫지만, 닫으면 동시 세션 수
-상한을 바로 돌려받는다.
+Even without this call the server closes a session after 10 minutes of
+inactivity or 1 hour at most, but closing it frees the concurrent-session
+slot immediately.
 }

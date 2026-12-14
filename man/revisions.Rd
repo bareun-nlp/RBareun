@@ -7,13 +7,13 @@
 revisions(revised)
 }
 \arguments{
-\item{revised}{correct_grammar() 결과}
+\item{revised}{result of correct_grammar()}
 }
 \value{
 returns data.frame with columns origin, revised, category, help
 }
 \description{
 \itemize{
-\item 무엇이 어떻게 바뀌었는지 표로 만든다
+\item Builds a table of what was changed and how
 }
 }

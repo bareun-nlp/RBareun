@@ -14,6 +14,6 @@ prints all contents of all sets
 }
 \description{
 \itemize{
-\item 사용자 사전 내용 모두 출력
+\item Prints all contents of the custom dictionary
 }
 }

@@ -7,13 +7,13 @@
 dict_words(result)
 }
 \arguments{
-\item{result}{search_dict() 결과}
+\item{result}{result of search_dict()}
 }
 \value{
 returns character vector of words
 }
 \description{
 \itemize{
-\item 검색 결과에서 표제어만 꺼낸다
+\item Extracts only the headwords from a search result
 }
 }

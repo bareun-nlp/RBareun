@@ -7,20 +7,23 @@
 session_events(session, since_revision = 0)
 }
 \arguments{
-\item{session}{open_session() 이 돌려준 세션}
+\item{session}{a session returned by open_session()}
 
-\item{since_revision}{number - 이 번호보다 큰 개정 번호의 사건만 받는다. 0 이면 처음부터.}
+\item{since_revision}{number - only events with a revision number greater
+than this are returned. 0 means from the beginning.}
 }
 \value{
-data.frame with columns revision, kind, word. 사건이 없으면 0 행.
+data.frame with columns revision, kind, word. 0 rows if there are
+no events.
 }
 \description{
 \itemize{
-\item 세션에서 일어난 변경 사건을 표로 가져온다
+\item Fetches the change events of a session as a table
 }
 }
 \details{
-앞 호출의 답을 받은 뒤 세션이 새 단어를 확정하면 그 단어가 든 앞 답은 달라졌을
-수 있다. correct_grammar() 결과의 session_revision() 이 올랐으면 이 함수로
-무엇이 바뀌었는지 가져온다.
+If the session confirms a new word after an earlier call was answered,
+earlier answers containing that word may have changed. When
+session_revision() of a correct_grammar() result has increased, use this
+function to fetch what changed.
 }

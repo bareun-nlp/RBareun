@@ -2,16 +2,17 @@
 % Please edit documentation in R/truncation.R
 \name{is_truncated}
 \alias{is_truncated}
-\title{응답이 잘렸는지 본다.}
+\title{Check whether a response was truncated}
 \usage{
 is_truncated(x)
 }
 \arguments{
-\item{x}{tagger()·correct_grammar() 가 돌려준 객체, 또는 서버 응답 목록}
+\item{x}{an object returned by tagger() or correct_grammar(), or a server
+response list}
 }
 \value{
 logical
 }
 \description{
-응답이 잘렸는지 본다.
+Check whether a response was truncated
 }

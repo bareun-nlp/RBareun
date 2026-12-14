@@ -16,6 +16,6 @@ returns list of words
 }
 \description{
 \itemize{
-\item 사용자 사전 세트별 내용 출력
+\item Returns the contents of one set of the custom dictionary
 }
 }

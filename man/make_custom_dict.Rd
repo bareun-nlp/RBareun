@@ -26,6 +26,6 @@ print result
 }
 \description{
 \itemize{
-\item 사용자 사전 만들고 업로드(저장)
+\item Builds a custom dictionary and uploads (saves) it
 }
 }

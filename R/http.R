@@ -16,7 +16,7 @@
 #' @param body list - 요청 본문. JSON 으로 직렬화된다.
 #' @param apikey string - API 키
 #' @return 파싱된 응답 본문(list)
-#' @keywords internal
+#' @noRd
 #' @importFrom httr POST add_headers content status_code
 .rest_post <- function(host, service, method, body, apikey) {
   url <- paste("http://", host, "/bareun.", service, "/", method, sep = "")
@@ -82,7 +82,7 @@
 #' @param class character - 조건 클래스들. 좁은 것부터 넓은 것 순으로 준다.
 #' @param message string - 사람이 읽는 오류 메시지
 #' @param ... 조건 객체에 함께 실을 값들
-#' @keywords internal
+#' @noRd
 .bareun_stop <- function(class, message, ...) {
   stop(structure(
     class = c(class, "error", "condition"),
@@ -100,7 +100,7 @@
 #' @param server string - 비어 있으면 tagged 또는 전역 설정에서 가져온다
 #' @param port number - server 를 직접 준 경우에만 쓰인다
 #' @return list(host=, apikey=)
-#' @keywords internal
+#' @noRd
 #' @importFrom curl nslookup
 .resolve_conn <- function(tagged = NULL, apikey = "", server = "", port = 5656) {
   if (server != "") {
@@ -136,7 +136,7 @@
 #' @param x list - 파싱된 응답 조각
 #' @param name string - proto 필드 이름(snake_case)
 #' @return 필드 값 또는 NULL
-#' @keywords internal
+#' @noRd
 .field <- function(x, name) {
   if (is.null(x)) return(NULL)
   if (!is.null(x[[name]])) return(x[[name]])

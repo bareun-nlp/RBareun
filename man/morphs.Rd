@@ -16,16 +16,27 @@ returns array of list for morphemes
 }
 \description{
 \itemize{
-\item 결과/문장의 음절 리스트만 출력
-\item 새로운 문장이 주어지면 결과를 변경하고, 문장이 주어지지 않으면 이전 결과를 다시 사용
+\item Returns only the list of morphemes of the result/sentence
+\item If new text is given, the result is replaced; if no text is given, the
+previous result is reused
 }
 }
 \examples{
 \dontrun{
-morphs(text = "결과를 문자열로 바꾼다.")
+morphs(text = "\uacb0\uacfc\ub97c \ubb38\uc790\uc5f4\ub85c \ubc14\uafbc\ub2e4.")
 }
+}
+\section{Example output}{
+\ifelse{latex}{
+Korean text is shown with \\uXXXX escapes in the PDF manual.
+\preformatted{Input: \\uacb0\\uacfc\\ub97c \\ubb38\\uc790\\uc5f4\\ub85c \\ubc14\\uafbc\\ub2e4.
 
-# 결과 예시:
-# [[1]]
-# [1] "결과" "를" "문자열" "로" "바꾸" "ㄴ다" "."
+[[1]]
+[1] "\\uacb0\\uacfc" "\\ub97c" "\\ubb38\\uc790\\uc5f4" "\\ub85c" "\\ubc14\\uafb8" "\\u3134\\ub2e4" "."}
+}{
+\preformatted{입력: 결과를 문자열로 바꾼다.
+
+[[1]]
+[1] "결과" "를" "문자열" "로" "바꾸" "ㄴ다" "."}
+}
 }

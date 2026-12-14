@@ -20,6 +20,6 @@ returns DictSet
 }
 \description{
 \itemize{
-\item 사용자 사전 한 세트 만들기
+\item Builds one set of a custom dictionary
 }
 }

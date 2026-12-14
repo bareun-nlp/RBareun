@@ -18,23 +18,41 @@ returns array of lists for (morpheme, tag)
 }
 \description{
 \itemize{
-\item 결과/문장을 (음절, 형태소태그) 리스트의 리스트로 출력
-\item 새로운 문장이 주어지면 결과를 변경하고, 문장이 주어지지 않으면 이전 결과를 다시 사용
+\item Returns the result/sentence as a list of lists of (morpheme, POS tag)
+\item If new text is given, the result is replaced; if no text is given, the
+previous result is reused
 }
 }
 \examples{
 \dontrun{
-postag(text = "결과를 문자열로 바꾼다.", matrix = TRUE)
+postag(text = "\uacb0\uacfc\ub97c \ubb38\uc790\uc5f4\ub85c \ubc14\uafbc\ub2e4.", matrix = TRUE)
 }
+}
+\section{Example output}{
+\ifelse{latex}{
+Korean text is shown with \\uXXXX escapes in the PDF manual.
+\preformatted{Input: \\uacb0\\uacfc\\ub97c \\ubb38\\uc790\\uc5f4\\ub85c \\ubc14\\uafbc\\ub2e4.
 
-# 결과 예시:
-# [[1]]
-#      [,1]     [,2]
-# [1,] "결과"   "NNG"
-# [2,] "를"     "JKO"
-# [3,] "문자열" "NNG"
-# [4,] "로"     "JKB"
-# [5,] "바꾸"   "VV"
-# [6,] "ㄴ다"   "EF"
-# [7,] "."      "SF"
+[[1]]
+     [,1]     [,2]
+[1,] "\\uacb0\\uacfc"   "NNG"
+[2,] "\\ub97c"     "JKO"
+[3,] "\\ubb38\\uc790\\uc5f4" "NNG"
+[4,] "\\ub85c"     "JKB"
+[5,] "\\ubc14\\uafb8"   "VV"
+[6,] "\\u3134\\ub2e4"   "EF"
+[7,] "."      "SF"}
+}{
+\preformatted{입력: 결과를 문자열로 바꾼다.
+
+[[1]]
+     [,1]     [,2]
+[1,] "결과"   "NNG"
+[2,] "를"     "JKO"
+[3,] "문자열" "NNG"
+[4,] "로"     "JKB"
+[5,] "바꾸"   "VV"
+[6,] "ㄴ다"   "EF"
+[7,] "."      "SF"}
+}
 }

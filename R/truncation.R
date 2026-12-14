@@ -5,20 +5,25 @@
 # 바른 엔진 자체에는 제약이 없고, 클라우드 서비스가 용량 때문에 기준(지금은 5,000자)을 둔다.
 # 기준은 운영 상황에 따라 바뀔 수 있고 자체 서버는 자르지 않을 수도 있다. 그래서 코드에 숫자를 박지 않고 이 필드로 판단한다.
 
-#' 잘림 정보를 꺼낸다.
+#' Get truncation information
 #'
-#' 서버가 요청 글을 길다고 보고 앞부분만 처리했을 때 그 내용을 돌려준다.
-#' 자르지 않았으면 `truncated = FALSE` 인 같은 모양의 목록을 돌려주므로,
-#' 호출한 쪽에서 NULL 을 따로 살필 필요가 없다.
+#' When the server considered the request text too long and processed only
+#' its beginning, this returns what was dropped. If nothing was truncated, a
+#' list of the same shape with `truncated = FALSE` is returned, so the caller
+#' does not need to check for NULL.
 #'
-#' @param x tagger()·correct_grammar() 가 돌려준 객체, 또는 서버 응답 목록
-#' @return 다음 값을 가진 list.
-#'   `truncated`(잘렸는지), `original_chars`(보낸 글자 수),
-#'   `processed_chars`(처리한 글자 수), `dropped_chars`(버린 글자 수),
-#'   `dropped_begin_offset`(버린 구간이 시작하는 위치. 요청 글의 처음 기준,
-#'   단위는 UTF8 바이트), `message`(서버의 안내 문구),
-#'   `cut_mid_word`(문장·공백 자리를 못 찾아 글자 중간에서 끊었는지).
-#'   자르지 않았으면 글자 수는 NA, 문구는 빈 문자열이다.
+#' @param x an object returned by tagger() or correct_grammar(), or a server
+#'   response list
+#' @return a list with the following values:
+#'   `truncated` (whether the text was truncated), `original_chars` (number
+#'   of characters sent), `processed_chars` (number of characters processed),
+#'   `dropped_chars` (number of characters dropped), `dropped_begin_offset`
+#'   (where the dropped part starts, counted from the start of the request
+#'   text, in UTF8 bytes), `message` (the server's notice) and
+#'   `cut_mid_word` (whether no sentence or space boundary was found, so the
+#'   text was cut in the middle of a word).
+#'   If nothing was truncated, the character counts are NA and the message is
+#'   an empty string.
 #' @examples
 #' \dontrun{
 #' t <- tagger(very_long_text)
@@ -51,9 +56,10 @@ truncation <- function(x) {
   )
 }
 
-#' 응답이 잘렸는지 본다.
+#' Check whether a response was truncated
 #'
-#' @param x tagger()·correct_grammar() 가 돌려준 객체, 또는 서버 응답 목록
+#' @param x an object returned by tagger() or correct_grammar(), or a server
+#'   response list
 #' @return logical
 #' @export
 is_truncated <- function(x) {
@@ -68,7 +74,7 @@ is_truncated <- function(x) {
 #'
 #' @param res 서버 응답 목록
 #' @return res 를 그대로 돌려준다
-#' @keywords internal
+#' @noRd
 .warn_if_truncated <- function(res) {
   tr <- truncation(res)
   if (tr$truncated) {

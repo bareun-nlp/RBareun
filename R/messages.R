@@ -51,7 +51,7 @@
 #' @param key string - .messages 의 키
 #' @param ... sprintf 로 채울 값들
 #' @return 완성된 메시지 문자열
-#' @keywords internal
+#' @noRd
 .m <- function(key, ...) {
   s <- .messages[[key]]
   if (is.null(s)) {

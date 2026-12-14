@@ -19,21 +19,27 @@ search_dict(
 )
 }
 \arguments{
-\item{pattern}{string - 자소 슬롯 패턴}
+\item{pattern}{string - jamo slot pattern}
 
-\item{anchor}{string - 패턴이 걸리는 위치. "word"(기본)·"prefix"·"suffix"·"contains"}
+\item{anchor}{string - where the pattern must match: "word" (default),
+"prefix", "suffix" or "contains"}
 
-\item{pos}{character - 품사 필터. 우리말샘 표기("동사"·"명사") 또는 별칭("용언"·"체언")}
+\item{pos}{character - part-of-speech filter. Either the Urimalsaem labels
+(Korean for "verb", "noun", ...) or the aliases for predicates and
+substantives}
 
-\item{std_only}{bool - TRUE 면 비표준어·방언·북한어를 뺀다}
+\item{std_only}{bool - if TRUE, exclude non-standard words, dialect words
+and North Korean words}
 
-\item{limit}{number - 최대 표제어 수. 0 이면 서버 기본값 100, 상한 1000}
+\item{limit}{number - maximum number of headwords. 0 means the server
+default of 100; the upper bound is 1000}
 
-\item{offset}{number - 건너뛸 표제어 수}
+\item{offset}{number - number of headwords to skip}
 
-\item{with_definition}{bool - 뜻풀이·용례까지 받는다. 응답이 크게 늘어난다}
+\item{with_definition}{bool - also return definitions and usage examples.
+The response becomes much larger}
 
-\item{count_only}{bool - 항목 없이 개수만 센다}
+\item{count_only}{bool - only count matches, without returning entries}
 
 \item{apikey}{string - Bareun user's API KEY}
 
@@ -46,23 +52,40 @@ returns list with entries, total_matched, total_senses, regex, elapsed_ms
 }
 \description{
 \itemize{
-\item 자소 패턴으로 우리말샘 표제어를 찾는다
+\item Finds Urimalsaem headwords with a jamo (phoneme) pattern
 }
 }
 \details{
-패턴 문법 요약:
+Summary of the pattern syntax:
 \itemize{
-\item \code{다} 같은 음절은 그 음절 그대로
-\item \code{{초/중/종}} 은 한 음절의 자소 조건. 비우거나 \code{.} 이면 아무거나
-\item 종성 자리의 \code{-} 는 받침 없음, \code{+} 는 받침 있음
-\item \code{*} 는 음절 0개 이상, \verb{?} 는 음절 정확히 1개
+\item A Hangul syllable matches that syllable as is.
+\item \code{{initial/medial/final}} is a jamo condition on one syllable.
+An empty slot or \code{.} matches anything.
+\item In the final slot, \code{-} means no final consonant and \code{+} means
+some final consonant.
+\item \code{*} matches zero or more syllables, \verb{?} matches exactly one
+syllable.
 }
-예: \code{"{ㅅ//ㄴ}다"} 는 신다, \code{"*{//ㅎ}다"} 는 낳다·넣다·놓다.
+For example, a pattern with the initial consonant S and the final
+consonant N in the first slot, followed by the syllable DA, finds the verb
+meaning "to wear (shoes)"; a pattern \verb{*\{//H\}DA} (final consonant H before
+DA) finds verbs such as "to give birth", "to put in" and "to put down".
+Write Hangul in patterns as is, or with \verb{\\uXXXX} escapes in R code as in
+the example below.
 }
 \examples{
 \dontrun{
 set_api("koba-YOUR-KEY", "localhost", 5656)
-r <- search_dict("{ㅅ//ㄴ}다", pos = "동사")
+# pattern: initial S and final N, then the syllable DA; pos: "verb"
+r <- search_dict("{\u3145//\u3134}\ub2e4", pos = "\ub3d9\uc0ac")
 dict_words(r)
+}
+}
+\section{Example input}{
+\ifelse{latex}{
+Korean text is shown with \\uXXXX escapes in the PDF manual.
+\preformatted{Input: "{\\u3145//\\u3134}\\ub2e4", pos = "\\ub3d9\\uc0ac"}
+}{
+\preformatted{입력: "{ㅅ//ㄴ}다", pos = "동사"}
 }
 }

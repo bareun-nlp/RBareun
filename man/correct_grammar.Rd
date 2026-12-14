@@ -19,44 +19,59 @@ correct_grammar(
 )
 }
 \arguments{
-\item{text}{string - 교정할 문장. 여러 문장이면 줄바꿈으로 나눠 넣는다.}
+\item{text}{string - text to correct. Put multiple sentences on separate
+lines.}
 
-\item{apikey}{string - Bareun user's API KEY. 비우면 set_key() 값을 쓴다.}
+\item{apikey}{string - Bareun user's API KEY. If empty, the value from
+set_key() is used.}
 
-\item{server}{string - Bareun server address. 비우면 set_server() 값을 쓴다.}
+\item{server}{string - Bareun server address. If empty, the value from
+set_server() is used.}
 
 \item{port}{number - Bareun server port}
 
-\item{custom_dict_names}{character - 사용할 사용자 사전 이름들. 앞에 온 것이 우선한다.}
+\item{custom_dict_names}{character - names of the custom dictionaries to
+use. Earlier ones take precedence.}
 
-\item{treat_as_title}{bool - 입력을 기사 제목처럼 다룬다}
+\item{treat_as_title}{bool - treat the input like a news headline}
 
-\item{disable_split_sentence}{bool - 문장 단위 분할을 하지 않는다}
+\item{disable_split_sentence}{bool - do not split the input into sentences}
 
-\item{disable_typo_correction}{bool - 오탈자 교정을 끈다}
+\item{disable_typo_correction}{bool - turn off typo correction}
 
-\item{disable_confusion}{bool - 혼동어 판정을 끈다}
+\item{disable_confusion}{bool - turn off confusable-word judgement}
 
-\item{enable_sentence_check}{bool - 문장 단위 점검을 켠다}
+\item{enable_sentence_check}{bool - turn on sentence-level checks}
 
-\item{session}{open_session() 이 돌려준 세션. 주면 그 세션으로 교정한다.
-긴 글을 여러 번에 나눠 교정할 때 앞 호출에서 본 미등록 단어를 뒤 호출에서
-알려진 말로 쓰게 한다. 이때 서버와 API 키는 세션에 담긴 값을 쓰고,
-custom_dict_names 와 교정 옵션은 \strong{무시}된다(세션을 열 때 정한 값이 쓰인다).}
+\item{session}{a session returned by open_session(). If given, the text is
+corrected within that session. When a long text is corrected in several
+calls, unknown words seen in earlier calls are treated as known words in
+later calls. In this case the server and API key stored in the session
+are used, and custom_dict_names and the correction options are
+\strong{ignored} (the values set when the session was opened are used).}
 }
 \value{
-returns revised object. \verb{$revised} 에 교정문, \verb{$origin} 에 원문,
-\verb{$revised_blocks} 에 어떤 자리가 왜 바뀌었는지가 들어 있다.
+returns revised object. \verb{$revised} holds the corrected text,
+\verb{$origin} the original text, and \verb{$revised_blocks} which spans were
+changed and why.
 }
 \description{
 \itemize{
-\item 문장의 맞춤법·띄어쓰기를 교정한다
+\item Corrects the spelling and spacing of the text
 }
 }
 \examples{
 \dontrun{
 set_api("koba-YOUR-KEY", "localhost", 5656)
-r <- correct_grammar("아버지가방에들어가신다")
+r <- correct_grammar("\uc544\ubc84\uc9c0\uac00\ubc29\uc5d0\ub4e4\uc5b4\uac00\uc2e0\ub2e4")
 revised_text(r)
+}
+}
+\section{Example input}{
+\ifelse{latex}{
+Korean text is shown with \\uXXXX escapes in the PDF manual.
+\preformatted{Input: \\uc544\\ubc84\\uc9c0\\uac00\\ubc29\\uc5d0\\ub4e4\\uc5b4\\uac00\\uc2e0\\ub2e4}
+}{
+\preformatted{입력: 아버지가방에들어가신다}
 }
 }

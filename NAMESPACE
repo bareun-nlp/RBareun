@@ -35,11 +35,15 @@ export(tagger)
 export(truncation)
 export(verbs)
 importFrom(curl,nslookup)
-importFrom(httr,GET)
-importFrom(httr,POST)
-importFrom(httr,add_headers)
-importFrom(httr,content)
-importFrom(httr,status_code)
-importFrom(jsonlite,fromJSON)
-importFrom(jsonlite,toJSON)
+importFrom(httr,
+  GET,
+  POST,
+  add_headers,
+  content,
+  status_code
+)
+importFrom(jsonlite,
+  fromJSON,
+  toJSON
+)
 importFrom(utils,packageVersion)

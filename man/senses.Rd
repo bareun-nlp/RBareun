@@ -7,7 +7,7 @@
 senses(tagged)
 }
 \arguments{
-\item{tagged}{tagger() 결과}
+\item{tagged}{result of tagger()}
 }
 \value{
 returns data.frame with columns sentence, morph, tag, sense_no,
@@ -15,17 +15,27 @@ meaning, probability
 }
 \description{
 \itemize{
-\item 동형이의어 의미 구분 결과를 표로 만든다
+\item Builds a table of homonym sense disambiguation results
 }
 }
 \details{
-\code{tagger(with_sense = TRUE)} 로 분석한 결과에만 값이 들어 있다. 서버에 WSD 모델이
-실려 있지 않거나 \code{with_sense} 를 켜지 않았으면 빈 표가 나온다.
+Only results analyzed with \code{tagger(with_sense = TRUE)} contain values. If
+the server has no WSD model loaded or \code{with_sense} was not turned on, the
+table is empty.
 }
 \examples{
 \dontrun{
 set_api("koba-YOUR-KEY", "localhost", 5656)
-t <- tagger("나는 밤에 밤을 먹었다.", with_sense = TRUE)
+# "I ate chestnuts at night." The noun "bam" means both night and chestnut.
+t <- tagger("\ub098\ub294 \ubc24\uc5d0 \ubc24\uc744 \uba39\uc5c8\ub2e4.", with_sense = TRUE)
 senses(t)
+}
+}
+\section{Example input}{
+\ifelse{latex}{
+Korean text is shown with \\uXXXX escapes in the PDF manual.
+\preformatted{Input: \\ub098\\ub294 \\ubc24\\uc5d0 \\ubc24\\uc744 \\uba39\\uc5c8\\ub2e4.}
+}{
+\preformatted{입력: 나는 밤에 밤을 먹었다.}
 }
 }
