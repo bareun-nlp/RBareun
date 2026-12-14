@@ -12,10 +12,18 @@ remove_custom_dict(tagged, names)
 \item{names}{names of custom dictionaries to remove}
 }
 \value{
-print results
+None (invisible NULL). Called for its side effect of removing the
+dictionaries; prints the name of each removed dictionary.
 }
 \description{
 \itemize{
 \item Removes custom dictionary(ies)
+}
+}
+\examples{
+\dontrun{
+set_api("koba-YOUR-KEY", "localhost", 5656)
+tagged <- tagger()
+remove_custom_dict(tagged, c("my-dict"))
 }
 }

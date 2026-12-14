@@ -22,10 +22,17 @@ build_custom_dict(tagged, domain, nps, cps, carets, vvs, vas)
 \item{vas}{set of va-set dictinary}
 }
 \value{
-dict
+a list with \code{domain_name} and the five sets \code{np_set}, \code{cp_set},
+\code{cp_caret_set}, \code{vv_set} and \code{va_set}, each built by build_dict_set()
 }
 \description{
 \itemize{
 \item Builds the custom dictionary data structure
 }
+}
+\examples{
+d <- build_custom_dict(NULL, "my-dict",
+  nps = c("\ubc14\ub978"), cps = character(0), carets = character(0),
+  vvs = character(0), vas = character(0))
+names(d)
 }

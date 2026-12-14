@@ -97,7 +97,11 @@ search_dict <- function(pattern,
 #' - Extracts only the headwords from a search result
 #'
 #' @param result result of search_dict()
-#' @return returns character vector of words
+#' @return returns character vector of words (empty if nothing matched)
+#' @examples
+#' # a search_dict() result has the shape below
+#' res <- list(entries = list(list(word = "\uc2e0\ub2e4"), list(word = "\ub123\ub2e4")))
+#' dict_words(res)
 #' @export
 dict_words <- function(result) {
   entries <- .field(result, "entries")

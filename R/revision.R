@@ -114,7 +114,14 @@ correct_grammar <- function(text,
 #' - Extracts only the corrected text
 #'
 #' @param revised result of correct_grammar()
-#' @return returns corrected text as string
+#' @return returns corrected text as string. If the server returned no
+#'   corrected text (nothing to fix), the original text is returned.
+#' @examples
+#' \dontrun{
+#' set_api("koba-YOUR-KEY", "localhost", 5656)
+#' r <- correct_grammar("\uc544\ubc84\uc9c0\uac00\ubc29\uc5d0\ub4e4\uc5b4\uac00\uc2e0\ub2e4")
+#' revised_text(r)
+#' }
 #' @export
 revised_text <- function(revised) {
   if (is.null(revised$result) || is.null(.field(revised$result, "revised"))) {
@@ -130,6 +137,13 @@ revised_text <- function(revised) {
 #'
 #' @param revised result of correct_grammar()
 #' @return returns data.frame with columns origin, revised, category, help
+#'   (0 rows if nothing was changed)
+#' @examples
+#' \dontrun{
+#' set_api("koba-YOUR-KEY", "localhost", 5656)
+#' r <- correct_grammar("\uc544\ubc84\uc9c0\uac00\ubc29\uc5d0\ub4e4\uc5b4\uac00\uc2e0\ub2e4")
+#' revisions(r)
+#' }
 #' @export
 revisions <- function(revised) {
   blocks <- .field(revised$result, "revised_blocks")

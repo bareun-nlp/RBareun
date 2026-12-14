@@ -27,3 +27,13 @@ earlier answers containing that word may have changed. When
 session_revision() of a correct_grammar() result has increased, use this
 function to fetch what changed.
 }
+\examples{
+\dontrun{
+set_api("koba-YOUR-KEY", "localhost", 5656)
+s <- open_session()
+r <- correct_grammar("\uc544\ubc84\uc9c0\uac00\ubc29\uc5d0\ub4e4\uc5b4\uac00\uc2e0\ub2e4",
+  session = s)
+if (session_revision(r) > 0) session_events(s)
+close_session(s)
+}
+}

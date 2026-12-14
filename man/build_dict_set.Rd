@@ -16,10 +16,17 @@ build_dict_set(tagged, domain, name, dict_set)
 \item{dict_set}{set of dictionary contents(values)}
 }
 \value{
-returns DictSet
+a DictSet list with \code{name} ("domain-name"), \code{type} (1, word
+list) and \code{items} (a named list with value 1 for each word)
 }
 \description{
 \itemize{
 \item Builds one set of a custom dictionary
 }
+}
+\examples{
+# "Bareun" and "Baikal" written in Hangul
+ds <- build_dict_set(NULL, "my-dict", "np-set",
+  c("\ubc14\ub978", "\ubc14\uc774\uce7c"))
+str(ds)
 }

@@ -13,6 +13,11 @@ barenv <- new.env()
 #' save api key
 #'
 #' @param apikey string - bareun user's api key
+#' @return Called for its side effect of storing the key in the package
+#'   environment. Invisibly returns `apikey`.
+#' @examples
+#' set_key("koba-YOUR-KEY")
+#' get_key()
 #' @export
 set_key <- function(apikey) {
   barenv$apikey <- apikey
@@ -20,6 +25,11 @@ set_key <- function(apikey) {
 
 #' get api key
 #'
+#' @return the API key stored by set_key() or set_api(), or NULL if none has
+#'   been set.
+#' @examples
+#' set_key("koba-YOUR-KEY")
+#' get_key()
 #' @export
 get_key <- function() {
   barenv$apikey
@@ -29,6 +39,11 @@ get_key <- function() {
 #'
 #' @param host string - bareun api server (addr:port)
 #' @param api string - api type (grpc or rest)
+#' @return Called for its side effect of storing the server settings in the
+#'   package environment. Invisibly returns `api`.
+#' @examples
+#' set_server("localhost:5656", "rest")
+#' get_server()
 #' @export
 set_server <- function(host = "localhost:5656", api = "rest") {
   barenv$host <- host
@@ -37,7 +52,10 @@ set_server <- function(host = "localhost:5656", api = "rest") {
 
 #' print server config
 #'
-#' @return list of server config
+#' @return a list with elements `host` ("address:port") and `api`. Defaults
+#'   ("localhost:5656" and "rest") are filled in for values never set.
+#' @examples
+#' get_server()
 #' @export
 get_server <- function() {
   svr <- list(host = barenv$host, api = barenv$api)
@@ -58,6 +76,11 @@ get_server <- function() {
 #' @param server string - bareun api server name or ip
 #' @param port number - bareun api server port (default: 5656)
 #' @param api string - api type (rest or grpc)
+#' @return Called for its side effect of storing the API key and server
+#'   settings (see set_key() and set_server()). Invisibly returns `api`.
+#' @examples
+#' set_api("koba-YOUR-KEY", "localhost", 5656)
+#' get_server()
 #' @export
 set_api <- function(apikey, server = "localhost", port = 5656, api = "rest") {
   set_key(apikey)
@@ -185,7 +208,14 @@ tagger <- function(text = "",
 #'
 #' @param tagged Bareun tagger result
 #' @param pretty bool - if TRUE, indent the output for readability
-#' @return returns JSON string
+#' @return returns JSON string (class `json`), or the string "No result" plus a newline if the
+#'   object has no result
+#' @examples
+#' \dontrun{
+#' set_api("koba-YOUR-KEY", "localhost", 5656)
+#' tagged <- tagger("\uacb0\uacfc\ub97c \ubb38\uc790\uc5f4\ub85c \ubc14\uafbc\ub2e4.")
+#' as_json_string(tagged, pretty = TRUE)
+#' }
 #' @importFrom jsonlite toJSON
 #' @export
 as_json_string <- function(tagged, pretty = FALSE) {
@@ -201,7 +231,14 @@ as_json_string <- function(tagged, pretty = FALSE) {
 #' - Prints the result to the screen as a readable JSON string
 #'
 #' @param tagged Bareun tagger result
-#' @return prints JSON string
+#' @return None (invisible NULL). Called for its side effect of printing the
+#'   JSON string.
+#' @examples
+#' \dontrun{
+#' set_api("koba-YOUR-KEY", "localhost", 5656)
+#' tagged <- tagger("\uacb0\uacfc\ub97c \ubb38\uc790\uc5f4\ub85c \ubc14\uafbc\ub2e4.")
+#' print_as_json(tagged)
+#' }
 #' @export
 print_as_json <- function(tagged) {
   cat(as_json_string(tagged, pretty = TRUE), sep = "\n")
@@ -259,7 +296,14 @@ print_as_json <- function(tagged) {
 #'
 #' @param tagged Bareun tagger result
 #' @param text string - input text
-#' @return raw result
+#' @return the raw analysis response of the server, as a list parsed from
+#'   JSON. Unlike tagger(), `tagged` is not updated.
+#' @examples
+#' \dontrun{
+#' set_api("koba-YOUR-KEY", "localhost", 5656)
+#' tagged <- tagger("\uacb0\uacfc\ub97c \ubb38\uc790\uc5f4\ub85c \ubc14\uafbc\ub2e4.")
+#' res <- analyze_text(tagged, "\ubc14\ub978 \ubb38\uc7a5")
+#' }
 #' @export
 analyze_text <- function(tagged, text) {
   res <- .rest_analyze_text(text, tagged$host, tagged$domain,
@@ -555,7 +599,14 @@ verbs <- function(tagged = NULL, text = "") {
 #' - Returns the list of custom dictionaries
 #'
 #' @param tagged Bareun tagger result
-#' @return returns dict
+#' @return a character vector of the custom dictionary (domain) names, or
+#'   NULL if there are none
+#' @examples
+#' \dontrun{
+#' set_api("koba-YOUR-KEY", "localhost", 5656)
+#' tagged <- tagger()
+#' dict_list(tagged)
+#' }
 #' @export
 dict_list <- function(tagged) {
   dl <- .rest_get_dic(tagged$host, tagged$apikey)
@@ -572,7 +623,16 @@ dict_list <- function(tagged) {
 #'
 #' @param tagged Bareun tagger result
 #' @param name name of custom dictionary
-#' @return returns dict
+#' @return the custom dictionary returned by the server, as a list. As a side
+#'   effect, `tagged` in the caller is updated to hold this dictionary and
+#'   to use `name` as its domain.
+#' @examples
+#' \dontrun{
+#' set_api("koba-YOUR-KEY", "localhost", 5656)
+#' tagged <- tagger()
+#' d <- get_dict(tagged, "my-dict")
+#' get_set(tagged, "np")
+#' }
 #' @export
 get_dict <- function(tagged, name) {
   dict <- .rest_get_dic(tagged$host, tagged$apikey, name)
@@ -599,8 +659,16 @@ get_dict <- function(tagged, name) {
 #' - Returns the contents of one set of the custom dictionary
 #'
 #' @param tagged Bareun tagger result
-#' @param set_name name of set (np, cp, caret)
-#' @return returns list of words
+#' @param set_name name of set (np, cp, caret, vv, va)
+#' @return a character vector of the words in the set, or NULL if the set is
+#'   empty or unknown
+#' @examples
+#' \dontrun{
+#' set_api("koba-YOUR-KEY", "localhost", 5656)
+#' tagged <- tagger()
+#' get_dict(tagged, "my-dict")
+#' get_set(tagged, "np")
+#' }
 #' @export
 get_set <- function(tagged, set_name) {
   ds <- .get_dict_set(tagged, set_name)
@@ -616,7 +684,16 @@ get_set <- function(tagged, set_name) {
 #' - Prints all contents of the custom dictionary
 #'
 #' @param tagged Bareun tagger result
-#' @return prints all contents of all sets
+#' @return Called for its side effect of printing every set (np, cp, caret,
+#'   vv, va) of the dictionary loaded by get_dict(). Invisibly returns the
+#'   words of the last set (va).
+#' @examples
+#' \dontrun{
+#' set_api("koba-YOUR-KEY", "localhost", 5656)
+#' tagged <- tagger()
+#' get_dict(tagged, "my-dict")
+#' print_dict_all(tagged)
+#' }
 #' @export
 print_dict_all <- function(tagged) {
   print(.m("dict_np"))
@@ -639,7 +716,13 @@ print_dict_all <- function(tagged) {
 #' @param domain domain name of custom dictionary
 #' @param name name of dictionary set
 #' @param dict_set set of dictionary contents(values)
-#' @return returns DictSet
+#' @return a DictSet list with `name` ("domain-name"), `type` (1, word
+#'   list) and `items` (a named list with value 1 for each word)
+#' @examples
+#' # "Bareun" and "Baikal" written in Hangul
+#' ds <- build_dict_set(NULL, "my-dict", "np-set",
+#'   c("\ubc14\ub978", "\ubc14\uc774\uce7c"))
+#' str(ds)
 #' @export
 build_dict_set <- function(tagged, domain, name, dict_set) {
   ds <- list()
@@ -664,7 +747,13 @@ build_dict_set <- function(tagged, domain, name, dict_set) {
 #' @param carets set of cp-caret-set dictinary
 #' @param vvs set of vv-set dictinary
 #' @param vas set of va-set dictinary
-#' @return dict
+#' @return a list with `domain_name` and the five sets `np_set`, `cp_set`,
+#'   `cp_caret_set`, `vv_set` and `va_set`, each built by build_dict_set()
+#' @examples
+#' d <- build_custom_dict(NULL, "my-dict",
+#'   nps = c("\ubc14\ub978"), cps = character(0), carets = character(0),
+#'   vvs = character(0), vas = character(0))
+#' names(d)
 #' @export
 build_custom_dict <- function(tagged, domain, nps, cps, carets, vvs, vas) {
   dict <- list()
@@ -688,7 +777,17 @@ build_custom_dict <- function(tagged, domain, nps, cps, carets, vvs, vas) {
 #' @param carets set of cp-caret-set dictinary
 #' @param vvs set of vv-set dictinary
 #' @param vas set of va-set dictinary
-#' @return print result
+#' @return Called for its side effect of uploading the dictionary. Prints a
+#'   success message (or the error response) and invisibly returns what was
+#'   printed; NULL if the server reported a different domain.
+#' @examples
+#' \dontrun{
+#' set_api("koba-YOUR-KEY", "localhost", 5656)
+#' tagged <- tagger()
+#' make_custom_dict(tagged, "my-dict",
+#'   nps = c("\ubc14\ub978"), cps = character(0), carets = character(0),
+#'   vvs = character(0), vas = character(0))
+#' }
 #' @importFrom httr POST add_headers content
 #' @importFrom jsonlite toJSON fromJSON
 #' @export
@@ -716,7 +815,14 @@ make_custom_dict <- function(tagged, domain, nps, cps, carets, vvs, vas) {
 #'
 #' @param tagged Bareun tagger result
 #' @param names names of custom dictionaries to remove
-#' @return print results
+#' @return None (invisible NULL). Called for its side effect of removing the
+#'   dictionaries; prints the name of each removed dictionary.
+#' @examples
+#' \dontrun{
+#' set_api("koba-YOUR-KEY", "localhost", 5656)
+#' tagged <- tagger()
+#' remove_custom_dict(tagged, c("my-dict"))
+#' }
 #' @importFrom httr POST add_headers content
 #' @export
 remove_custom_dict <- function(tagged, names) {

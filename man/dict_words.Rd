@@ -10,10 +10,15 @@ dict_words(result)
 \item{result}{result of search_dict()}
 }
 \value{
-returns character vector of words
+returns character vector of words (empty if nothing matched)
 }
 \description{
 \itemize{
 \item Extracts only the headwords from a search result
 }
+}
+\examples{
+# a search_dict() result has the shape below
+res <- list(entries = list(list(word = "\uc2e0\ub2e4"), list(word = "\ub123\ub2e4")))
+dict_words(res)
 }

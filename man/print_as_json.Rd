@@ -10,10 +10,18 @@ print_as_json(tagged)
 \item{tagged}{Bareun tagger result}
 }
 \value{
-prints JSON string
+None (invisible NULL). Called for its side effect of printing the
+JSON string.
 }
 \description{
 \itemize{
 \item Prints the result to the screen as a readable JSON string
+}
+}
+\examples{
+\dontrun{
+set_api("koba-YOUR-KEY", "localhost", 5656)
+tagged <- tagger("\uacb0\uacfc\ub97c \ubb38\uc790\uc5f4\ub85c \ubc14\uafbc\ub2e4.")
+print_as_json(tagged)
 }
 }

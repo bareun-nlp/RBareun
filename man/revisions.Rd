@@ -11,9 +11,17 @@ revisions(revised)
 }
 \value{
 returns data.frame with columns origin, revised, category, help
+(0 rows if nothing was changed)
 }
 \description{
 \itemize{
 \item Builds a table of what was changed and how
+}
+}
+\examples{
+\dontrun{
+set_api("koba-YOUR-KEY", "localhost", 5656)
+r <- correct_grammar("\uc544\ubc84\uc9c0\uac00\ubc29\uc5d0\ub4e4\uc5b4\uac00\uc2e0\ub2e4")
+revisions(r)
 }
 }

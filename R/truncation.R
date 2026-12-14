@@ -60,7 +60,12 @@ truncation <- function(x) {
 #'
 #' @param x an object returned by tagger() or correct_grammar(), or a server
 #'   response list
-#' @return logical
+#' @return logical - TRUE if the server processed only the beginning of the
+#'   text
+#' @examples
+#' is_truncated(list(result = list()))
+#' is_truncated(list(truncation = list(originalChars = "6000",
+#'   processedChars = "5000", droppedChars = "1000")))
 #' @export
 is_truncated <- function(x) {
   truncation(x)$truncated

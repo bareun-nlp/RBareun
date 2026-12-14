@@ -12,10 +12,18 @@ as_json_string(tagged, pretty = FALSE)
 \item{pretty}{bool - if TRUE, indent the output for readability}
 }
 \value{
-returns JSON string
+returns JSON string (class \code{json}), or the string "No result" plus a newline if the
+object has no result
 }
 \description{
 \itemize{
 \item Returns the result as a JSON string
+}
+}
+\examples{
+\dontrun{
+set_api("koba-YOUR-KEY", "localhost", 5656)
+tagged <- tagger("\uacb0\uacfc\ub97c \ubb38\uc790\uc5f4\ub85c \ubc14\uafbc\ub2e4.")
+as_json_string(tagged, pretty = TRUE)
 }
 }

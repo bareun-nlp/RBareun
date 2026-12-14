@@ -3,9 +3,17 @@
 * R package for bareun
 * About bareun: https://bareun.ai/
 
-## Install
+## Installation
 
+CRAN 에 올라가면 다음처럼 설치합니다.
+
+```r
+install.packages("bareun")
 ```
+
+개발 버전은 GitHub 에서 설치합니다.
+
+```r
 install.packages('devtools')
 install.packages(c('curl', 'httr', 'jsonlite'))
 devtools::install_github("bareun-nlp/RBareun")

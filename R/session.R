@@ -93,6 +93,12 @@ open_session <- function(apikey = "",
 #' @param session a session returned by open_session()
 #' @return the session revision number at the time of closing (returned
 #'   invisibly)
+#' @examples
+#' \dontrun{
+#' set_api("koba-YOUR-KEY", "localhost", 5656)
+#' s <- open_session()
+#' close_session(s)
+#' }
 #' @export
 close_session <- function(session) {
   .check_session(session)
@@ -115,6 +121,15 @@ close_session <- function(session) {
 #'   than this are returned. 0 means from the beginning.
 #' @return data.frame with columns revision, kind, word. 0 rows if there are
 #'   no events.
+#' @examples
+#' \dontrun{
+#' set_api("koba-YOUR-KEY", "localhost", 5656)
+#' s <- open_session()
+#' r <- correct_grammar("\uc544\ubc84\uc9c0\uac00\ubc29\uc5d0\ub4e4\uc5b4\uac00\uc2e0\ub2e4",
+#'   session = s)
+#' if (session_revision(r) > 0) session_events(s)
+#' close_session(s)
+#' }
 #' @export
 session_events <- function(session, since_revision = 0) {
   .check_session(session)
@@ -148,6 +163,15 @@ session_events <- function(session, since_revision = 0) {
 #'
 #' @param revised result of correct_grammar()
 #' @return number. NA if the text was corrected without a session.
+#' @examples
+#' \dontrun{
+#' set_api("koba-YOUR-KEY", "localhost", 5656)
+#' s <- open_session()
+#' r <- correct_grammar("\uc544\ubc84\uc9c0\uac00\ubc29\uc5d0\ub4e4\uc5b4\uac00\uc2e0\ub2e4",
+#'   session = s)
+#' session_revision(r)
+#' close_session(s)
+#' }
 #' @export
 session_revision <- function(revised) {
   v <- .field(revised$result, "session_revision")

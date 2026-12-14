@@ -11,6 +11,14 @@ set_server(host = "localhost:5656", api = "rest")
 
 \item{api}{string - api type (grpc or rest)}
 }
+\value{
+Called for its side effect of storing the server settings in the
+package environment. Invisibly returns \code{api}.
+}
 \description{
 save server config
+}
+\examples{
+set_server("localhost:5656", "rest")
+get_server()
 }
