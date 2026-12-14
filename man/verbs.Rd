@@ -16,16 +16,16 @@ returns array of list for verbs
 }
 \description{
 \itemize{
-\item 결과/문장의 동사 리스트만 출력
-\item 새로운 문장이 주어지면 결과를 변경하고, 문장이 주어지지 않으면 이전 결과를 다시 사용
+\item Returns only the list of verbs of the result/sentence
+\item If new text is given, the result is replaced; if no text is given, the
+previous result is reused
 }
 }
 \examples{
 \dontrun{
-verbs(text = "결과를 문자열로 바꾼다.")
+verbs(text = "\uacb0\uacfc\ub97c \ubb38\uc790\uc5f4\ub85c \ubc14\uafbc\ub2e4.")
 }
 
-# 결과 예시:
-# [[1]]
-# [1] "바꾸"
+# Example output: a list with one character vector per sentence holding
+# its single verb stem (tag VV).
 }

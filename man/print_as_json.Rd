@@ -14,6 +14,6 @@ prints JSON string
 }
 \description{
 \itemize{
-\item 결과를 읽을 수 있는 JSON 문자열로 화면 출력
+\item Prints the result to the screen as a readable JSON string
 }
 }

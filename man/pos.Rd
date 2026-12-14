@@ -16,16 +16,17 @@ returns array of words 'morpheme/tag'
 }
 \description{
 \itemize{
-\item 결과/문장을 '음절/태그' 문자열 리스트로 출력
-\item 새로운 문장이 주어지면 결과를 변경하고, 문장이 주어지지 않으면 이전 결과를 다시 사용
+\item Returns the result/sentence as a list of 'morpheme/tag' strings
+\item If new text is given, the result is replaced; if no text is given, the
+previous result is reused
 }
 }
 \examples{
 \dontrun{
-pos(text = "결과를 문자열로 바꾼다.")
+pos(text = "\uacb0\uacfc\ub97c \ubb38\uc790\uc5f4\ub85c \ubc14\uafbc\ub2e4.")
 }
 
-# 결과 예시:
-# [[1]]
-# [1] "결과/NNG" "를/JKO" "문자열/NNG" "로/JKB" "바꾸/VV" "ㄴ다/EF" "./SF"
+# Example output: a list with one character vector per sentence, seven
+# strings of the form "morpheme/tag" whose tags are
+# NNG, JKO, NNG, JKB, VV, EF, SF.
 }

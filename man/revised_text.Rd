@@ -7,13 +7,13 @@
 revised_text(revised)
 }
 \arguments{
-\item{revised}{correct_grammar() 결과}
+\item{revised}{result of correct_grammar()}
 }
 \value{
 returns corrected text as string
 }
 \description{
 \itemize{
-\item 교정된 문장만 꺼낸다
+\item Extracts only the corrected text
 }
 }

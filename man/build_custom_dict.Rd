@@ -26,6 +26,6 @@ dict
 }
 \description{
 \itemize{
-\item 사용자 사전 데이터 구조 만들기
+\item Builds the custom dictionary data structure
 }
 }

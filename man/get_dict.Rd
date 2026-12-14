@@ -16,6 +16,6 @@ returns dict
 }
 \description{
 \itemize{
-\item 지정된 사용자 사전 읽어오기
+\item Reads the given custom dictionary
 }
 }

@@ -6,3 +6,4 @@
 ^INSTALL\.md$
 ^LICENSE\.md$
 ^cran-comments\.md$
+^\.git$

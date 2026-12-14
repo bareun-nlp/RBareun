@@ -5,18 +5,20 @@
 
 #' Get word sense disambiguation results as a data frame
 #'
-#' - 동형이의어 의미 구분 결과를 표로 만든다
+#' - Builds a table of homonym sense disambiguation results
 #'
-#' `tagger(with_sense = TRUE)` 로 분석한 결과에만 값이 들어 있다. 서버에 WSD 모델이
-#' 실려 있지 않거나 `with_sense` 를 켜지 않았으면 빈 표가 나온다.
+#' Only results analyzed with `tagger(with_sense = TRUE)` contain values. If
+#' the server has no WSD model loaded or `with_sense` was not turned on, the
+#' table is empty.
 #'
-#' @param tagged tagger() 결과
+#' @param tagged result of tagger()
 #' @return returns data.frame with columns sentence, morph, tag, sense_no,
 #'   meaning, probability
 #' @examples
 #' \dontrun{
 #' set_api("koba-YOUR-KEY", "localhost", 5656)
-#' t <- tagger("나는 밤에 밤을 먹었다.", with_sense = TRUE)
+#' # "I ate chestnuts at night." The noun "bam" means both night and chestnut.
+#' t <- tagger("\ub098\ub294 \ubc24\uc5d0 \ubc24\uc744 \uba39\uc5c8\ub2e4.", with_sense = TRUE)
 #' senses(t)
 #' }
 #' @export
@@ -66,7 +68,7 @@ senses <- function(tagged) {
 #'
 #' @param x 값 또는 NULL
 #' @return numeric
-#' @keywords internal
+#' @noRd
 .or_zero <- function(x) {
   if (is.null(x) || length(x) == 0) 0 else x[1]
 }

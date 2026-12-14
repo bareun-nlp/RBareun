@@ -2,26 +2,31 @@
 % Please edit documentation in R/truncation.R
 \name{truncation}
 \alias{truncation}
-\title{잘림 정보를 꺼낸다.}
+\title{Get truncation information}
 \usage{
 truncation(x)
 }
 \arguments{
-\item{x}{tagger()·correct_grammar() 가 돌려준 객체, 또는 서버 응답 목록}
+\item{x}{an object returned by tagger() or correct_grammar(), or a server
+response list}
 }
 \value{
-다음 값을 가진 list.
-\code{truncated}(잘렸는지), \code{original_chars}(보낸 글자 수),
-\code{processed_chars}(처리한 글자 수), \code{dropped_chars}(버린 글자 수),
-\code{dropped_begin_offset}(버린 구간이 시작하는 위치. 요청 글의 처음 기준,
-단위는 UTF8 바이트), \code{message}(서버의 안내 문구),
-\code{cut_mid_word}(문장·공백 자리를 못 찾아 글자 중간에서 끊었는지).
-자르지 않았으면 글자 수는 NA, 문구는 빈 문자열이다.
+a list with the following values:
+\code{truncated} (whether the text was truncated), \code{original_chars} (number
+of characters sent), \code{processed_chars} (number of characters processed),
+\code{dropped_chars} (number of characters dropped), \code{dropped_begin_offset}
+(where the dropped part starts, counted from the start of the request
+text, in UTF8 bytes), \code{message} (the server's notice) and
+\code{cut_mid_word} (whether no sentence or space boundary was found, so the
+text was cut in the middle of a word).
+If nothing was truncated, the character counts are NA and the message is
+an empty string.
 }
 \description{
-서버가 요청 글을 길다고 보고 앞부분만 처리했을 때 그 내용을 돌려준다.
-자르지 않았으면 \code{truncated = FALSE} 인 같은 모양의 목록을 돌려주므로,
-호출한 쪽에서 NULL 을 따로 살필 필요가 없다.
+When the server considered the request text too long and processed only
+its beginning, this returns what was dropped. If nothing was truncated, a
+list of the same shape with \code{truncated = FALSE} is returned, so the caller
+does not need to check for NULL.
 }
 \examples{
 \dontrun{

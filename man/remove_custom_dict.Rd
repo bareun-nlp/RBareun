@@ -16,6 +16,6 @@ print results
 }
 \description{
 \itemize{
-\item 사용자 사전(들)을 삭제
+\item Removes custom dictionary(ies)
 }
 }

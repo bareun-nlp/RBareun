@@ -14,6 +14,6 @@ returns dict
 }
 \description{
 \itemize{
-\item 사용자 사전의 목록 출력
+\item Returns the list of custom dictionaries
 }
 }

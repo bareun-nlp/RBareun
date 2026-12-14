@@ -9,13 +9,13 @@ as_json_string(tagged, pretty = FALSE)
 \arguments{
 \item{tagged}{Bareun tagger result}
 
-\item{pretty}{bool - TRUE 면 들여쓰기해서 읽기 좋게 만든다}
+\item{pretty}{bool - if TRUE, indent the output for readability}
 }
 \value{
 returns JSON string
 }
 \description{
 \itemize{
-\item 결과를 JSON 문자열로 출력
+\item Returns the result as a JSON string
 }
 }

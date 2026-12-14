@@ -86,7 +86,8 @@ set_api <- function(apikey, server = "localhost", port = 5656, api = "rest") {
 
 #' Call Bareun server to read postag result message for the sentences
 #'
-#' - Bareun 서버를 호출하여 입력 문장(들)의 분석 결과를 가져 온다
+#' - Calls the Bareun server and returns the analysis result of the input
+#'   sentence(s).
 #'
 #' @param text string - subject sentences splitted by newlines(\\n)
 #' @param apikey string - Bareun user's API KEY
@@ -94,19 +95,22 @@ set_api <- function(apikey, server = "localhost", port = 5656, api = "rest") {
 #' @param port number - Bareun server port
 #' @param domain string - custom domain (custom dictionary)
 #' @param local bool - use local protobuf files, if TRUE
-#' @param bareun bool - 결과를 바른 형식으로 다룬다
-#' @param auto_spacing bool - 자동 띄어쓰기
-#' @param auto_jointing bool - 자동 붙여쓰기
-#' @param api string - api type (rest). 비우면 set_server() 값을 쓴다
-#' @param with_sense bool - 동형이의어 의미 구분(WSD) 결과를 함께 받는다.
-#'   서버에 WSD 모델이 실려 있을 때만 형태소에 sense 가 붙는다. 추론이 한 번 더 돈다.
-#' @param custom_dict_names character - 사용할 사용자 사전 이름들.
-#'   여럿을 주면 앞에 온 것이 우선한다. domain 인자보다 이쪽이 우선한다.
+#' @param bareun bool - treat the result in the Bareun format
+#' @param auto_spacing bool - automatic spacing
+#' @param auto_jointing bool - automatic joining
+#' @param api string - api type (rest). If empty, the value from set_server()
+#'   is used
+#' @param with_sense bool - also request homonym sense disambiguation (WSD)
+#'   results. Morphemes get a sense only when the server has a WSD model
+#'   loaded. This runs one more inference pass.
+#' @param custom_dict_names character - names of the custom dictionaries to
+#'   use. When several are given, earlier ones take precedence. This takes
+#'   precedence over the domain argument.
 #' @return returns tagged object
 #' @examples
 #' \dontrun{
 #' set_api("koba-YOUR-KEY", "localhost", 5656)
-#' tagged <- tagger("결과를 문자열로 바꾼다.")
+#' tagged <- tagger("\uacb0\uacfc\ub97c \ubb38\uc790\uc5f4\ub85c \ubc14\uafbc\ub2e4.")
 #' }
 #' @importFrom curl nslookup
 #' @export
@@ -169,10 +173,10 @@ tagger <- function(text = "",
 
 #' Return JSON string for response message
 #'
-#' - 결과를 JSON 문자열로 출력
+#' - Returns the result as a JSON string
 #'
 #' @param tagged Bareun tagger result
-#' @param pretty bool - TRUE 면 들여쓰기해서 읽기 좋게 만든다
+#' @param pretty bool - if TRUE, indent the output for readability
 #' @return returns JSON string
 #' @importFrom jsonlite toJSON
 #' @export
@@ -186,7 +190,7 @@ as_json_string <- function(tagged, pretty = FALSE) {
 
 #' Print JSON string for response message
 #'
-#' - 결과를 읽을 수 있는 JSON 문자열로 화면 출력
+#' - Prints the result to the screen as a readable JSON string
 #'
 #' @param tagged Bareun tagger result
 #' @return prints JSON string
@@ -257,8 +261,9 @@ analyze_text <- function(tagged, text) {
 
 #' Return array of (morpheme, postag) pairs
 #'
-#' - 결과/문장을 (음절, 형태소태그) 리스트의 리스트로 출력
-#' - 새로운 문장이 주어지면 결과를 변경하고, 문장이 주어지지 않으면 이전 결과를 다시 사용
+#' - Returns the result/sentence as a list of lists of (morpheme, POS tag)
+#' - If new text is given, the result is replaced; if no text is given, the
+#'   previous result is reused
 #'
 #' @param tagged Bareun tagger result
 #' @param text input text
@@ -266,19 +271,12 @@ analyze_text <- function(tagged, text) {
 #' @return returns array of lists for (morpheme, tag)
 #' @examples
 #' \dontrun{
-#' postag(text = "결과를 문자열로 바꾼다.", matrix = TRUE)
+#' postag(text = "\uacb0\uacfc\ub97c \ubb38\uc790\uc5f4\ub85c \ubc14\uafbc\ub2e4.", matrix = TRUE)
 #' }
 #'
-#' # 결과 예시:
-#' # [[1]]
-#' #      [,1]     [,2]
-#' # [1,] "결과"   "NNG"
-#' # [2,] "를"     "JKO"
-#' # [3,] "문자열" "NNG"
-#' # [4,] "로"     "JKB"
-#' # [5,] "바꾸"   "VV"
-#' # [6,] "ㄴ다"   "EF"
-#' # [7,] "."      "SF"
+#' # Example output: one 7 x 2 matrix for the sentence, whose first column
+#' # holds the morphemes and whose second column holds the tags
+#' # "NNG" "JKO" "NNG" "JKB" "VV" "EF" "SF".
 #' @export
 postag <- function(tagged = NULL, text = "", matrix = FALSE) {
   dup <- tagged
@@ -312,20 +310,21 @@ postag <- function(tagged = NULL, text = "", matrix = FALSE) {
 
 #' Return array of morpheme/postag words
 #'
-#' - 결과/문장을 '음절/태그' 문자열 리스트로 출력
-#' - 새로운 문장이 주어지면 결과를 변경하고, 문장이 주어지지 않으면 이전 결과를 다시 사용
+#' - Returns the result/sentence as a list of 'morpheme/tag' strings
+#' - If new text is given, the result is replaced; if no text is given, the
+#'   previous result is reused
 #'
 #' @param tagged Bareun tagger result
 #' @param text input text
 #' @return returns array of words 'morpheme/tag'
 #' @examples
 #' \dontrun{
-#' pos(text = "결과를 문자열로 바꾼다.")
+#' pos(text = "\uacb0\uacfc\ub97c \ubb38\uc790\uc5f4\ub85c \ubc14\uafbc\ub2e4.")
 #' }
 #'
-#' # 결과 예시:
-#' # [[1]]
-#' # [1] "결과/NNG" "를/JKO" "문자열/NNG" "로/JKB" "바꾸/VV" "ㄴ다/EF" "./SF"
+#' # Example output: a list with one character vector per sentence, seven
+#' # strings of the form "morpheme/tag" whose tags are
+#' # NNG, JKO, NNG, JKB, VV, EF, SF.
 #' @export
 pos <- function(tagged = NULL, text = "") {
   l <- postag(tagged, text, FALSE)
@@ -344,20 +343,20 @@ pos <- function(tagged = NULL, text = "") {
 
 #' Return array of Morphemes
 #'
-#' - 결과/문장의 음절 리스트만 출력
-#' - 새로운 문장이 주어지면 결과를 변경하고, 문장이 주어지지 않으면 이전 결과를 다시 사용
+#' - Returns only the list of morphemes of the result/sentence
+#' - If new text is given, the result is replaced; if no text is given, the
+#'   previous result is reused
 #'
 #' @param tagged Bareun tagger result
 #' @param text input text
 #' @return returns array of list for morphemes
 #' @examples
 #' \dontrun{
-#' morphs(text = "결과를 문자열로 바꾼다.")
+#' morphs(text = "\uacb0\uacfc\ub97c \ubb38\uc790\uc5f4\ub85c \ubc14\uafbc\ub2e4.")
 #' }
 #'
-#' # 결과 예시:
-#' # [[1]]
-#' # [1] "결과" "를" "문자열" "로" "바꾸" "ㄴ다" "."
+#' # Example output: a list with one character vector per sentence holding
+#' # the seven morphemes of the sentence, in order.
 #' @export
 morphs <- function(tagged = NULL, text = "") {
   dup <- tagged
@@ -392,20 +391,20 @@ morphs <- function(tagged = NULL, text = "") {
 
 #' Return array of Nouns
 #'
-#' - 결과/문장의 명사 리스트만 출력
-#' - 새로운 문장이 주어지면 결과를 변경하고, 문장이 주어지지 않으면 이전 결과를 다시 사용
+#' - Returns only the list of nouns of the result/sentence
+#' - If new text is given, the result is replaced; if no text is given, the
+#'   previous result is reused
 #'
 #' @param tagged Bareun tagger result
 #' @param text input text
 #' @return returns array of list for nouns
 #' @examples
 #' \dontrun{
-#' nouns(text = "결과를 문자열로 바꾼다.")
+#' nouns(text = "\uacb0\uacfc\ub97c \ubb38\uc790\uc5f4\ub85c \ubc14\uafbc\ub2e4.")
 #' }
 #'
-#' # 결과 예시:
-#' # [[1]]
-#' # [1] "결과" "문자열"
+#' # Example output: a list with one character vector per sentence holding
+#' # its two nouns (tags NNG).
 #' @export
 nouns <- function(tagged = NULL, text = "") {
   dup <- tagged
@@ -426,20 +425,20 @@ nouns <- function(tagged = NULL, text = "") {
 
 #' Return array of Verbs
 #'
-#' - 결과/문장의 동사 리스트만 출력
-#' - 새로운 문장이 주어지면 결과를 변경하고, 문장이 주어지지 않으면 이전 결과를 다시 사용
+#' - Returns only the list of verbs of the result/sentence
+#' - If new text is given, the result is replaced; if no text is given, the
+#'   previous result is reused
 #'
 #' @param tagged Bareun tagger result
 #' @param text input text
 #' @return returns array of list for verbs
 #' @examples
 #' \dontrun{
-#' verbs(text = "결과를 문자열로 바꾼다.")
+#' verbs(text = "\uacb0\uacfc\ub97c \ubb38\uc790\uc5f4\ub85c \ubc14\uafbc\ub2e4.")
 #' }
 #'
-#' # 결과 예시:
-#' # [[1]]
-#' # [1] "바꾸"
+#' # Example output: a list with one character vector per sentence holding
+#' # its single verb stem (tag VV).
 #' @export
 verbs <- function(tagged = NULL, text = "") {
   dup <- tagged
@@ -478,7 +477,7 @@ verbs <- function(tagged = NULL, text = "") {
 
 #' Get List of Custom Dictionaries
 #'
-#' - 사용자 사전의 목록 출력
+#' - Returns the list of custom dictionaries
 #'
 #' @param tagged Bareun tagger result
 #' @return returns dict
@@ -494,7 +493,7 @@ dict_list <- function(tagged) {
 
 #' Get Custom Dictionary
 #'
-#' - 지정된 사용자 사전 읽어오기
+#' - Reads the given custom dictionary
 #'
 #' @param tagged Bareun tagger result
 #' @param name name of custom dictionary
@@ -522,7 +521,7 @@ get_dict <- function(tagged, name) {
 
 #' Get Contents of Set
 #'
-#' - 사용자 사전 세트별 내용 출력
+#' - Returns the contents of one set of the custom dictionary
 #'
 #' @param tagged Bareun tagger result
 #' @param set_name name of set (np, cp, caret)
@@ -539,7 +538,7 @@ get_set <- function(tagged, set_name) {
 
 #' Print All Contents of Custom Dictionary
 #'
-#' - 사용자 사전 내용 모두 출력
+#' - Prints all contents of the custom dictionary
 #'
 #' @param tagged Bareun tagger result
 #' @return prints all contents of all sets
@@ -559,7 +558,7 @@ print_dict_all <- function(tagged) {
 
 #' Build A Dictionary
 #'
-#' - 사용자 사전 한 세트 만들기
+#' - Builds one set of a custom dictionary
 #'
 #' @param tagged Bareun tagger result
 #' @param domain domain name of custom dictionary
@@ -581,7 +580,7 @@ build_dict_set <- function(tagged, domain, name, dict_set) {
 
 #' Build Custom Dictionary
 #'
-#' - 사용자 사전 데이터 구조 만들기
+#' - Builds the custom dictionary data structure
 #'
 #' @param tagged Bareun tagger result
 #' @param domain domain name of custom dictionary
@@ -605,7 +604,7 @@ build_custom_dict <- function(tagged, domain, nps, cps, carets, vvs, vas) {
 
 #' Update Custom Dictionary
 #'
-#' - 사용자 사전 만들고 업로드(저장)
+#' - Builds a custom dictionary and uploads (saves) it
 #'
 #' @param tagged Bareun tagger result
 #' @param domain domain name of custom dictionary
@@ -638,7 +637,7 @@ make_custom_dict <- function(tagged, domain, nps, cps, carets, vvs, vas) {
 
 #' Remove Custom Dictionary
 #'
-#' - 사용자 사전(들)을 삭제
+#' - Removes custom dictionary(ies)
 #'
 #' @param tagged Bareun tagger result
 #' @param names names of custom dictionaries to remove

@@ -5,28 +5,35 @@
 
 #' Correct spelling and spacing errors
 #'
-#' - 문장의 맞춤법·띄어쓰기를 교정한다
+#' - Corrects the spelling and spacing of the text
 #'
-#' @param text string - 교정할 문장. 여러 문장이면 줄바꿈으로 나눠 넣는다.
-#' @param apikey string - Bareun user's API KEY. 비우면 set_key() 값을 쓴다.
-#' @param server string - Bareun server address. 비우면 set_server() 값을 쓴다.
+#' @param text string - text to correct. Put multiple sentences on separate
+#'   lines.
+#' @param apikey string - Bareun user's API KEY. If empty, the value from
+#'   set_key() is used.
+#' @param server string - Bareun server address. If empty, the value from
+#'   set_server() is used.
 #' @param port number - Bareun server port
-#' @param custom_dict_names character - 사용할 사용자 사전 이름들. 앞에 온 것이 우선한다.
-#' @param treat_as_title bool - 입력을 기사 제목처럼 다룬다
-#' @param disable_split_sentence bool - 문장 단위 분할을 하지 않는다
-#' @param disable_typo_correction bool - 오탈자 교정을 끈다
-#' @param disable_confusion bool - 혼동어 판정을 끈다
-#' @param enable_sentence_check bool - 문장 단위 점검을 켠다
-#' @param session open_session() 이 돌려준 세션. 주면 그 세션으로 교정한다.
-#'   긴 글을 여러 번에 나눠 교정할 때 앞 호출에서 본 미등록 단어를 뒤 호출에서
-#'   알려진 말로 쓰게 한다. 이때 서버와 API 키는 세션에 담긴 값을 쓰고,
-#'   custom_dict_names 와 교정 옵션은 **무시**된다(세션을 열 때 정한 값이 쓰인다).
-#' @return returns revised object. `$revised` 에 교정문, `$origin` 에 원문,
-#'   `$revised_blocks` 에 어떤 자리가 왜 바뀌었는지가 들어 있다.
+#' @param custom_dict_names character - names of the custom dictionaries to
+#'   use. Earlier ones take precedence.
+#' @param treat_as_title bool - treat the input like a news headline
+#' @param disable_split_sentence bool - do not split the input into sentences
+#' @param disable_typo_correction bool - turn off typo correction
+#' @param disable_confusion bool - turn off confusable-word judgement
+#' @param enable_sentence_check bool - turn on sentence-level checks
+#' @param session a session returned by open_session(). If given, the text is
+#'   corrected within that session. When a long text is corrected in several
+#'   calls, unknown words seen in earlier calls are treated as known words in
+#'   later calls. In this case the server and API key stored in the session
+#'   are used, and custom_dict_names and the correction options are
+#'   **ignored** (the values set when the session was opened are used).
+#' @return returns revised object. `$revised` holds the corrected text,
+#'   `$origin` the original text, and `$revised_blocks` which spans were
+#'   changed and why.
 #' @examples
 #' \dontrun{
 #' set_api("koba-YOUR-KEY", "localhost", 5656)
-#' r <- correct_grammar("아버지가방에들어가신다")
+#' r <- correct_grammar("\uc544\ubc84\uc9c0\uac00\ubc29\uc5d0\ub4e4\uc5b4\uac00\uc2e0\ub2e4")
 #' revised_text(r)
 #' }
 #' @export
@@ -82,7 +89,7 @@ correct_grammar <- function(text,
 #' correct_grammar() 와 open_session() 이 같은 옵션을 쓰므로 한 곳에 둔다.
 #'
 #' @return list
-#' @keywords internal
+#' @noRd
 .revision_config <- function(treat_as_title, disable_split_sentence,
     disable_typo_correction, disable_confusion, enable_sentence_check) {
   list(
@@ -96,9 +103,9 @@ correct_grammar <- function(text,
 
 #' Get the corrected sentence
 #'
-#' - 교정된 문장만 꺼낸다
+#' - Extracts only the corrected text
 #'
-#' @param revised correct_grammar() 결과
+#' @param revised result of correct_grammar()
 #' @return returns corrected text as string
 #' @export
 revised_text <- function(revised) {
@@ -111,9 +118,9 @@ revised_text <- function(revised) {
 
 #' Get corrections as a data frame
 #'
-#' - 무엇이 어떻게 바뀌었는지 표로 만든다
+#' - Builds a table of what was changed and how
 #'
-#' @param revised correct_grammar() 결과
+#' @param revised result of correct_grammar()
 #' @return returns data.frame with columns origin, revised, category, help
 #' @export
 revisions <- function(revised) {
@@ -146,7 +153,7 @@ revisions <- function(revised) {
 #'
 #' @param x 값 또는 NULL
 #' @return string
-#' @keywords internal
+#' @noRd
 .or_empty <- function(x) {
   if (is.null(x) || length(x) == 0) "" else as.character(x)[1]
 }

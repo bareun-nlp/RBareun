@@ -17,45 +17,50 @@ open_session(
 )
 }
 \arguments{
-\item{apikey}{string - Bareun user's API KEY. 비우면 set_key() 값을 쓴다.}
+\item{apikey}{string - Bareun user's API KEY. If empty, the value from
+set_key() is used.}
 
-\item{server}{string - Bareun server address. 비우면 set_server() 값을 쓴다.}
+\item{server}{string - Bareun server address. If empty, the value from
+set_server() is used.}
 
 \item{port}{number - Bareun server port}
 
-\item{custom_dict_names}{character - 사용할 사용자 사전 이름들. 앞에 온 것이 우선한다.}
+\item{custom_dict_names}{character - names of the custom dictionaries to
+use. Earlier ones take precedence.}
 
-\item{treat_as_title}{bool - 입력을 기사 제목처럼 다룬다}
+\item{treat_as_title}{bool - treat the input like a news headline}
 
-\item{disable_split_sentence}{bool - 문장 단위 분할을 하지 않는다}
+\item{disable_split_sentence}{bool - do not split the input into sentences}
 
-\item{disable_typo_correction}{bool - 오탈자 교정을 끈다}
+\item{disable_typo_correction}{bool - turn off typo correction}
 
-\item{disable_confusion}{bool - 혼동어 판정을 끈다}
+\item{disable_confusion}{bool - turn off confusable-word judgement}
 
-\item{enable_sentence_check}{bool - 문장 단위 점검을 켠다}
+\item{enable_sentence_check}{bool - turn on sentence-level checks}
 }
 \value{
-\code{bareun_session} 객체. \verb{$session_id}, \verb{$revision}(열린 직후 0),
-\verb{$idle_timeout_seconds}(마지막 호출 뒤 이 시간이 지나면 닫힘),
-\verb{$max_lifetime_seconds}(열린 지 이 시간이 지나면 닫힘)를 가진다.
-correct_grammar(session = ) 에 넘긴다.
+a \code{bareun_session} object with \verb{$session_id}, \verb{$revision} (0 right
+after opening), \verb{$idle_timeout_seconds} (the session is closed when this
+much time passes after the last call) and \verb{$max_lifetime_seconds} (the
+session is closed when this much time passes after opening). Pass it to
+correct_grammar(session = ).
 }
 \description{
 \itemize{
-\item 긴 글을 나눠 교정하기 위한 세션을 연다
+\item Opens a session for correcting a long text in several parts
 }
 }
 \details{
-세션은 열 때 쓴 API 키로만 쓸 수 있고, 키당·서버당 동시 세션 수에 상한이 있다.
-다 쓰면 close_session() 으로 닫아 상한을 바로 돌려받는다.
+A session can be used only with the API key it was opened with, and the
+number of concurrent sessions per key and per server is limited. When you
+are done, close it with close_session() to free the slot immediately.
 }
 \examples{
 \dontrun{
 set_api("koba-YOUR-KEY", "localhost", 5656)
 s <- open_session()
-r1 <- correct_grammar("첫 부분입니다.", session = s)
-r2 <- correct_grammar("이어지는 부분입니다.", session = s)
+r1 <- correct_grammar("\uccab \ubd80\ubd84\uc785\ub2c8\ub2e4.", session = s)
+r2 <- correct_grammar("\uc774\uc5b4\uc9c0\ub294 \ubd80\ubd84\uc785\ub2c8\ub2e4.", session = s)
 close_session(s)
 }
 }

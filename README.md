@@ -309,4 +309,4 @@ tryCatch(
 )
 ```
 
-by [bareun.ai](https://bareun.ai) = [baikal.ai](https://baikal.ai) X [Korea Press Foundation](https://bigkinds.or.kr)
+by [bareun.ai](https://bareun.ai) = [baikal.ai](https://baikal.ai) X [Korea Press Foundation](https://www.bigkinds.or.kr)

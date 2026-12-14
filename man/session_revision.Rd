@@ -7,17 +7,18 @@
 session_revision(revised)
 }
 \arguments{
-\item{revised}{correct_grammar() 결과}
+\item{revised}{result of correct_grammar()}
 }
 \value{
-number. 세션 없이 교정한 결과면 NA.
+number. NA if the text was corrected without a session.
 }
 \description{
 \itemize{
-\item 교정 결과를 만든 시점의 세션 개정 번호
+\item The session revision number at the time the correction result was made
 }
 }
 \details{
-세션 호출의 응답에만 있다. 이 번호가 올랐다면 세션이 새 단어를 확정한 것이니
-session_events() 로 사건을 가져온다.
+Present only in responses to calls within a session. If this number has
+increased, the session has confirmed a new word; fetch the events with
+session_events().
 }

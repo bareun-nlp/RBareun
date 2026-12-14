@@ -6,25 +6,39 @@
 
 #' Search the Urimalsaem dictionary with jamo slot patterns
 #'
-#' - 자소 패턴으로 우리말샘 표제어를 찾는다
+#' - Finds Urimalsaem headwords with a jamo (phoneme) pattern
 #'
-#' 패턴 문법 요약:
+#' Summary of the pattern syntax:
 #' \itemize{
-#'   \item `다` 같은 음절은 그 음절 그대로
-#'   \item `{초/중/종}` 은 한 음절의 자소 조건. 비우거나 `.` 이면 아무거나
-#'   \item 종성 자리의 `-` 는 받침 없음, `+` 는 받침 있음
-#'   \item `*` 는 음절 0개 이상, `?` 는 음절 정확히 1개
+#'   \item A Hangul syllable matches that syllable as is.
+#'   \item `{initial/medial/final}` is a jamo condition on one syllable.
+#'     An empty slot or `.` matches anything.
+#'   \item In the final slot, `-` means no final consonant and `+` means
+#'     some final consonant.
+#'   \item `*` matches zero or more syllables, `?` matches exactly one
+#'     syllable.
 #' }
-#' 예: `"{ㅅ//ㄴ}다"` 는 신다, `"*{//ㅎ}다"` 는 낳다·넣다·놓다.
+#' For example, a pattern with the initial consonant S and the final
+#' consonant N in the first slot, followed by the syllable DA, finds the verb
+#' meaning "to wear (shoes)"; a pattern `*{//H}DA` (final consonant H before
+#' DA) finds verbs such as "to give birth", "to put in" and "to put down".
+#' Write Hangul in patterns as is, or with `\uXXXX` escapes in R code as in
+#' the example below.
 #'
-#' @param pattern string - 자소 슬롯 패턴
-#' @param anchor string - 패턴이 걸리는 위치. "word"(기본)·"prefix"·"suffix"·"contains"
-#' @param pos character - 품사 필터. 우리말샘 표기("동사"·"명사") 또는 별칭("용언"·"체언")
-#' @param std_only bool - TRUE 면 비표준어·방언·북한어를 뺀다
-#' @param limit number - 최대 표제어 수. 0 이면 서버 기본값 100, 상한 1000
-#' @param offset number - 건너뛸 표제어 수
-#' @param with_definition bool - 뜻풀이·용례까지 받는다. 응답이 크게 늘어난다
-#' @param count_only bool - 항목 없이 개수만 센다
+#' @param pattern string - jamo slot pattern
+#' @param anchor string - where the pattern must match: "word" (default),
+#'   "prefix", "suffix" or "contains"
+#' @param pos character - part-of-speech filter. Either the Urimalsaem labels
+#'   (Korean for "verb", "noun", ...) or the aliases for predicates and
+#'   substantives
+#' @param std_only bool - if TRUE, exclude non-standard words, dialect words
+#'   and North Korean words
+#' @param limit number - maximum number of headwords. 0 means the server
+#'   default of 100; the upper bound is 1000
+#' @param offset number - number of headwords to skip
+#' @param with_definition bool - also return definitions and usage examples.
+#'   The response becomes much larger
+#' @param count_only bool - only count matches, without returning entries
 #' @param apikey string - Bareun user's API KEY
 #' @param server string - Bareun server address
 #' @param port number - Bareun server port
@@ -32,7 +46,8 @@
 #' @examples
 #' \dontrun{
 #' set_api("koba-YOUR-KEY", "localhost", 5656)
-#' r <- search_dict("{ㅅ//ㄴ}다", pos = "동사")
+#' # pattern: initial S and final N, then the syllable DA; pos: "verb"
+#' r <- search_dict("{\u3145//\u3134}\ub2e4", pos = "\ub3d9\uc0ac")
 #' dict_words(r)
 #' }
 #' @export
@@ -71,9 +86,9 @@ search_dict <- function(pattern,
 
 #' Get matched words as a character vector
 #'
-#' - 검색 결과에서 표제어만 꺼낸다
+#' - Extracts only the headwords from a search result
 #'
-#' @param result search_dict() 결과
+#' @param result result of search_dict()
 #' @return returns character vector of words
 #' @export
 dict_words <- function(result) {
@@ -91,7 +106,7 @@ dict_words <- function(result) {
 #'
 #' @param anchor string
 #' @return string - DICT_SEARCH_ANCHOR_* 중 하나
-#' @keywords internal
+#' @noRd
 .dict_anchor <- function(anchor) {
   known <- c(word = "DICT_SEARCH_ANCHOR_WORD",
              prefix = "DICT_SEARCH_ANCHOR_PREFIX",

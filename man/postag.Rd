@@ -18,23 +18,17 @@ returns array of lists for (morpheme, tag)
 }
 \description{
 \itemize{
-\item 결과/문장을 (음절, 형태소태그) 리스트의 리스트로 출력
-\item 새로운 문장이 주어지면 결과를 변경하고, 문장이 주어지지 않으면 이전 결과를 다시 사용
+\item Returns the result/sentence as a list of lists of (morpheme, POS tag)
+\item If new text is given, the result is replaced; if no text is given, the
+previous result is reused
 }
 }
 \examples{
 \dontrun{
-postag(text = "결과를 문자열로 바꾼다.", matrix = TRUE)
+postag(text = "\uacb0\uacfc\ub97c \ubb38\uc790\uc5f4\ub85c \ubc14\uafbc\ub2e4.", matrix = TRUE)
 }
 
-# 결과 예시:
-# [[1]]
-#      [,1]     [,2]
-# [1,] "결과"   "NNG"
-# [2,] "를"     "JKO"
-# [3,] "문자열" "NNG"
-# [4,] "로"     "JKB"
-# [5,] "바꾸"   "VV"
-# [6,] "ㄴ다"   "EF"
-# [7,] "."      "SF"
+# Example output: one 7 x 2 matrix for the sentence, whose first column
+# holds the morphemes and whose second column holds the tags
+# "NNG" "JKO" "NNG" "JKB" "VV" "EF" "SF".
 }

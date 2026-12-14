@@ -32,31 +32,35 @@ tagger(
 
 \item{local}{bool - use local protobuf files, if TRUE}
 
-\item{bareun}{bool - 결과를 바른 형식으로 다룬다}
+\item{bareun}{bool - treat the result in the Bareun format}
 
-\item{auto_spacing}{bool - 자동 띄어쓰기}
+\item{auto_spacing}{bool - automatic spacing}
 
-\item{auto_jointing}{bool - 자동 붙여쓰기}
+\item{auto_jointing}{bool - automatic joining}
 
-\item{api}{string - api type (rest). 비우면 set_server() 값을 쓴다}
+\item{api}{string - api type (rest). If empty, the value from set_server()
+is used}
 
-\item{with_sense}{bool - 동형이의어 의미 구분(WSD) 결과를 함께 받는다.
-서버에 WSD 모델이 실려 있을 때만 형태소에 sense 가 붙는다. 추론이 한 번 더 돈다.}
+\item{with_sense}{bool - also request homonym sense disambiguation (WSD)
+results. Morphemes get a sense only when the server has a WSD model
+loaded. This runs one more inference pass.}
 
-\item{custom_dict_names}{character - 사용할 사용자 사전 이름들.
-여럿을 주면 앞에 온 것이 우선한다. domain 인자보다 이쪽이 우선한다.}
+\item{custom_dict_names}{character - names of the custom dictionaries to
+use. When several are given, earlier ones take precedence. This takes
+precedence over the domain argument.}
 }
 \value{
 returns tagged object
 }
 \description{
 \itemize{
-\item Bareun 서버를 호출하여 입력 문장(들)의 분석 결과를 가져 온다
+\item Calls the Bareun server and returns the analysis result of the input
+sentence(s).
 }
 }
 \examples{
 \dontrun{
 set_api("koba-YOUR-KEY", "localhost", 5656)
-tagged <- tagger("결과를 문자열로 바꾼다.")
+tagged <- tagger("\uacb0\uacfc\ub97c \ubb38\uc790\uc5f4\ub85c \ubc14\uafbc\ub2e4.")
 }
 }
